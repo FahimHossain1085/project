@@ -1,0 +1,68 @@
+#pragma once
+
+#include <vector>
+#include "math2d.hpp"
+#include "algorithms.hpp"
+
+class Scene
+{
+public:
+    enum class Algorithm
+    {
+        DDA,
+        Bresenham,
+        Circle
+    };
+
+    Scene();
+
+    void reset();
+    void setAlgorithm(Algorithm algo);
+    Algorithm algorithm() const;
+
+    void toggleGrid();
+    void toggleAxes();
+    bool showGrid() const;
+    bool showAxes() const;
+
+    void nudgeTranslation(float dx, float dy);
+    void nudgeRotation(float degrees);
+    void nudgeScale(float delta);
+    void nudgeShear(float dx, float dy);
+    void toggleReflectX();
+    void toggleReflectY();
+
+    void moveLineStart(int dx, int dy);
+    void moveLineEnd(int dx, int dy);
+    void moveCircleCenter(int dx, int dy);
+    void changeCircleRadius(int dr);
+
+    std::vector<Vec2> buildAlgorithmPoints() const;
+    std::vector<Vec2> buildGridLines() const;
+    std::vector<Vec2> buildXAxisLines() const;
+    std::vector<Vec2> buildYAxisLines() const;
+
+    Mat3 modelMatrix() const;
+
+private:
+    Vec2 toWorld(const Vec2& gridPoint) const;
+
+    Algorithm m_algorithm = Algorithm::DDA;
+    bool m_showGrid = true;
+    bool m_showAxes = true;
+
+    Vec2 m_lineStart{ -30.0f, -15.0f };
+    Vec2 m_lineEnd{ 30.0f, 15.0f };
+
+    Vec2 m_circleCenter{ 0.0f, 0.0f };
+    int m_circleRadius = 20;
+
+    Vec2 m_translate{ 0.0f, 0.0f };
+    float m_rotation = 0.0f;
+    Vec2 m_scale{ 1.0f, 1.0f };
+    Vec2 m_shear{ 0.0f, 0.0f };
+    bool m_reflectX = false;
+    bool m_reflectY = false;
+
+    static constexpr int kGridHalfSize = 50;
+};
