@@ -61,6 +61,11 @@ void Shape::setTransform(const Matrix3x3& transform)
     m_transform = transform.toMat3();
 }
 
+void Shape::setTransform(const TransformChain& chain)
+{
+    m_transform = chain.compose().toMat3();
+}
+
 const Mat3& Shape::transform() const
 {
     return m_transform;

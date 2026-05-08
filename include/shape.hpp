@@ -3,6 +3,7 @@
 #include <vector>
 #include "math2d.hpp"
 #include "matrix3x3.hpp"
+#include "transform_chain.hpp"
 
 enum class ShapeType
 {
@@ -41,6 +42,7 @@ public:
 
     void setTransform(const Mat3& transform);
     void setTransform(const Matrix3x3& transform);
+    void setTransform(const TransformChain& chain);
     const Mat3& transform() const;
     void resetTransform();
     void translate(float tx, float ty);
