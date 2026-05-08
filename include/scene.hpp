@@ -19,6 +19,8 @@ public:
     void reset();
     void setAlgorithm(Algorithm algo);
     Algorithm algorithm() const;
+    void toggleCompareMode();
+    bool compareMode() const;
 
     void toggleGrid();
     void toggleAxes();
@@ -38,6 +40,9 @@ public:
     void changeCircleRadius(int dr);
 
     std::vector<Vec2> buildAlgorithmPoints() const;
+    std::vector<Vec2> buildDdaPoints() const;
+    std::vector<Vec2> buildBresenhamPoints() const;
+    std::vector<Vec2> buildCirclePoints() const;
     std::vector<Vec2> buildGridLines() const;
     std::vector<Vec2> buildXAxisLines() const;
     std::vector<Vec2> buildYAxisLines() const;
@@ -46,10 +51,12 @@ public:
 
 private:
     Vec2 toWorld(const Vec2& gridPoint) const;
+    std::vector<Vec2> buildWorldPoints(Algorithm algo) const;
 
     Algorithm m_algorithm = Algorithm::DDA;
     bool m_showGrid = true;
     bool m_showAxes = true;
+    bool m_compareMode = false;
 
     Vec2 m_lineStart{ -30.0f, -15.0f };
     Vec2 m_lineEnd{ 30.0f, 15.0f };

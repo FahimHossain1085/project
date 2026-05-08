@@ -131,3 +131,9 @@ std::vector<Vec2> midpointCircle(const Vec2& center, int radius)
 
     return points;
 }
+
+std::vector<Vec2> MidpointCircle::generate(const Vec2& center, int radius)
+{
+    // Midpoint circle algorithm with 8-way symmetry (integer decision updates).
+    return midpointCircle(center, radius);
+}

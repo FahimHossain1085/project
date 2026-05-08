@@ -21,3 +21,10 @@ public:
 	static std::vector<Vec2> generate(const Vec2& start, const Vec2& end);
 };
 std::vector<Vec2> midpointCircle(const Vec2& center, int radius);
+
+class MidpointCircle
+{
+public:
+	// Generates grid-space points using midpoint circle with 8-way symmetry.
+	static std::vector<Vec2> generate(const Vec2& center, int radius);
+};

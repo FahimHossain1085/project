@@ -48,6 +48,10 @@ void InputController::update(GLFWwindow* window, Scene& scene)
     {
         scene.reset();
     }
+    if (wasPressed(window, GLFW_KEY_C))
+    {
+        scene.toggleCompareMode();
+    }
 
     const int gridStep = 1;
     if (glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS)

@@ -63,6 +63,9 @@ void App::run()
     Vec4 xAxisColor{0.9f, 0.2f, 0.2f, 1.0f};
     Vec4 yAxisColor{0.2f, 0.9f, 0.3f, 1.0f};
     Vec4 algoColor{1.0f, 0.85f, 0.2f, 1.0f};
+    Vec4 ddaColor{0.2f, 0.8f, 1.0f, 1.0f};
+    Vec4 bresColor{1.0f, 0.4f, 0.4f, 1.0f};
+    Vec4 circleColor{0.9f, 0.85f, 0.2f, 1.0f};
 
     Mat3 view = Mat3::identity();
 
@@ -85,8 +88,23 @@ void App::run()
 
         Mat3 model = m_scene.modelMatrix();
         Mat3 mvp = Mat3::multiply(view, model);
-        m_points.setPoints(m_scene.buildAlgorithmPoints());
-        m_points.draw(mvp, algoColor, 6.0f);
+
+        if (m_scene.compareMode())
+        {
+            m_points.setPoints(m_scene.buildDdaPoints());
+            m_points.draw(mvp, ddaColor, 6.0f);
+
+            m_points.setPoints(m_scene.buildBresenhamPoints());
+            m_points.draw(mvp, bresColor, 6.0f);
+
+            m_points.setPoints(m_scene.buildCirclePoints());
+            m_points.draw(mvp, circleColor, 6.0f);
+        }
+        else
+        {
+            m_points.setPoints(m_scene.buildAlgorithmPoints());
+            m_points.draw(mvp, algoColor, 6.0f);
+        }
 
         glfwSwapBuffers(m_window);
         glfwPollEvents();

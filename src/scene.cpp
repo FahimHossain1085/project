@@ -11,6 +11,7 @@ void Scene::reset()
     m_algorithm = Algorithm::DDA;
     m_showGrid = true;
     m_showAxes = true;
+    m_compareMode = false;
 
     m_lineStart = Vec2{-30.0f, -15.0f};
     m_lineEnd = Vec2{30.0f, 15.0f};
@@ -124,7 +125,7 @@ std::vector<Vec2> Scene::buildAlgorithmPoints() const
             gridPoints = BresenhamLine::generate(m_lineStart, m_lineEnd);
             break;
         case Algorithm::Circle:
-            gridPoints = midpointCircle(m_circleCenter, m_circleRadius);
+            gridPoints = MidpointCircle::generate(m_circleCenter, m_circleRadius);
             break;
     }
 
