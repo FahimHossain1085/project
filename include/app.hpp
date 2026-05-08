@@ -8,6 +8,7 @@
 #include "mouse_controller.hpp"
 #include "animation_system.hpp"
 #include "comparison_system.hpp"
+#include "label_renderer.hpp"
 #include "visualization_system.hpp"
 #include "scene.hpp"
 #include "input.hpp"
@@ -35,6 +36,7 @@ private:
     AnimationSystem m_animation;
     AlgorithmComparisonSystem m_comparison;
     VisualizationSystem m_visualizer;
+    LabelRenderer m_labels;
 
     static constexpr int kWindowWidth = 900;
     static constexpr int kWindowHeight = 700;

@@ -69,11 +69,15 @@ bool App::init()
 
 void App::run()
 {
-    Vec4 clearColor{0.08f, 0.09f, 0.12f, 1.0f};
-    Vec4 gridColor{0.2f, 0.2f, 0.25f, 1.0f};
-    Vec4 xAxisColor{0.9f, 0.2f, 0.2f, 1.0f};
-    Vec4 yAxisColor{0.2f, 0.9f, 0.3f, 1.0f};
+    Vec4 clearColor{0.06f, 0.07f, 0.1f, 1.0f};
+    Vec4 minorGridColor{0.18f, 0.2f, 0.24f, 1.0f};
+    Vec4 majorGridColor{0.25f, 0.28f, 0.34f, 1.0f};
+    Vec4 xAxisColor{0.92f, 0.28f, 0.28f, 1.0f};
+    Vec4 yAxisColor{0.28f, 0.9f, 0.4f, 1.0f};
     Vec4 algoColor{1.0f, 0.85f, 0.2f, 1.0f};
+    Vec4 labelColor{0.85f, 0.9f, 0.95f, 1.0f};
+    Vec4 ghostColor{0.6f, 0.65f, 0.7f, 1.0f};
+    Vec4 selectedGlow{0.95f, 0.95f, 1.0f, 1.0f};
 
     Mat3 view = Mat3::identity();
 
@@ -94,12 +98,20 @@ void App::run()
 
         if (m_scene.showGrid())
         {
-            m_grid.drawGrid(view, gridColor, 1.0f);
+            m_grid.drawMinorGrid(view, minorGridColor, 1.0f);
+            m_grid.drawMajorGrid(view, majorGridColor, 1.0f);
         }
         if (m_scene.showAxes())
         {
             m_grid.drawAxes(view, xAxisColor, yAxisColor, 2.0f);
-            m_grid.drawOrigin(view, Vec4{1.0f, 0.7f, 0.2f, 1.0f}, 3.0f);
+            m_grid.drawOrigin(view, Vec4{0.95f, 0.75f, 0.25f, 1.0f}, 3.0f);
+        }
+
+        std::vector<Vec2> labelPoints = m_labels.buildAxisLabels(0.96f, 0.06f);
+        if (!labelPoints.empty())
+        {
+            m_points.setPoints(labelPoints);
+            m_points.draw(view, labelColor, 4.0f);
         }
 
         Mat3 model = m_scene.modelMatrix();
@@ -122,8 +134,41 @@ void App::run()
 
         for (const ShapeRenderBatch& batch : m_sceneManager.buildRenderBatches())
         {
+            if (batch.selected)
+            {
+                m_points.setPoints(batch.points);
+                m_points.draw(view, selectedGlow, batch.pointSize + 2.0f);
+            }
+
             m_points.setPoints(batch.points);
             m_points.draw(view, batch.color, batch.pointSize);
+        }
+
+        const Shape* activeShape = m_sceneManager.activeShape();
+        if (activeShape)
+        {
+            std::vector<Vec2> control = activeShape->controlPoints();
+            if (!control.empty())
+            {
+                std::vector<Vec2> originalWorld;
+                std::vector<Vec2> transformedWorld;
+                originalWorld.reserve(control.size());
+                transformedWorld.reserve(control.size());
+                float scale = 1.0f / static_cast<float>(m_sceneManager.gridHalfSize());
+
+                for (const Vec2& p : control)
+                {
+                    Vec2 world{p.x * scale, p.y * scale};
+                    originalWorld.push_back(world);
+                    Vec2 transformed = activeShape->transform().apply(p);
+                    transformedWorld.push_back(Vec2{transformed.x * scale, transformed.y * scale});
+                }
+
+                m_points.setPoints(originalWorld);
+                m_points.draw(view, ghostColor, 5.0f);
+                m_points.setPoints(transformedWorld);
+                m_points.draw(view, Vec4{1.0f, 0.75f, 0.35f, 1.0f}, 6.0f);
+            }
         }
 
         if (m_mouse.hasPreview())

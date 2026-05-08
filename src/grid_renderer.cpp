@@ -62,24 +62,40 @@ void GridRenderer::setSettings(const GridSettings& settings)
 {
     m_settings = settings;
     m_settings.halfSize = std::max(1, m_settings.halfSize);
-    m_settings.step = std::max(1, m_settings.step);
+    m_settings.minorStep = std::max(1, m_settings.minorStep);
+    m_settings.majorStep = std::max(1, m_settings.majorStep);
     m_settings.originSize = std::max(1, m_settings.originSize);
     rebuild();
 }
 
-void GridRenderer::drawGrid(const Mat3& mvp, const Vec4& color, float lineWidth)
+void GridRenderer::drawMinorGrid(const Mat3& mvp, const Vec4& color, float lineWidth)
 {
-    if (m_gridLines.empty())
+    if (m_minorLines.empty())
     {
         return;
     }
 
-    uploadVertices(m_gridLines);
+    uploadVertices(m_minorLines);
     applyCommonUniforms(mvp, color);
 
     glLineWidth(lineWidth);
     glBindVertexArray(m_vao);
-    glDrawArrays(GL_LINES, 0, static_cast<int>(m_gridLines.size()));
+    glDrawArrays(GL_LINES, 0, static_cast<int>(m_minorLines.size()));
+}
+
+void GridRenderer::drawMajorGrid(const Mat3& mvp, const Vec4& color, float lineWidth)
+{
+    if (m_majorLines.empty())
+    {
+        return;
+    }
+
+    uploadVertices(m_majorLines);
+    applyCommonUniforms(mvp, color);
+
+    glLineWidth(lineWidth);
+    glBindVertexArray(m_vao);
+    glDrawArrays(GL_LINES, 0, static_cast<int>(m_majorLines.size()));
 }
 
 void GridRenderer::drawAxes(const Mat3& mvp, const Vec4& xColor, const Vec4& yColor, float lineWidth)
@@ -120,22 +136,34 @@ void GridRenderer::drawOrigin(const Mat3& mvp, const Vec4& color, float lineWidt
 
 void GridRenderer::rebuild()
 {
-    m_gridLines.clear();
+    m_minorLines.clear();
+    m_majorLines.clear();
     m_xAxis.clear();
     m_yAxis.clear();
     m_origin.clear();
 
     const int half = m_settings.halfSize;
-    const int step = m_settings.step;
+    const int minorStep = m_settings.minorStep;
+    const int majorStep = m_settings.majorStep;
 
-    for (int i = -half; i <= half; i += step)
+    for (int i = -half; i <= half; i += minorStep)
     {
         float v = static_cast<float>(i);
-        m_gridLines.push_back(toWorld(Vec2{v, -static_cast<float>(half)}));
-        m_gridLines.push_back(toWorld(Vec2{v, static_cast<float>(half)}));
+        m_minorLines.push_back(toWorld(Vec2{v, -static_cast<float>(half)}));
+        m_minorLines.push_back(toWorld(Vec2{v, static_cast<float>(half)}));
 
-        m_gridLines.push_back(toWorld(Vec2{-static_cast<float>(half), v}));
-        m_gridLines.push_back(toWorld(Vec2{static_cast<float>(half), v}));
+        m_minorLines.push_back(toWorld(Vec2{-static_cast<float>(half), v}));
+        m_minorLines.push_back(toWorld(Vec2{static_cast<float>(half), v}));
+    }
+
+    for (int i = -half; i <= half; i += majorStep)
+    {
+        float v = static_cast<float>(i);
+        m_majorLines.push_back(toWorld(Vec2{v, -static_cast<float>(half)}));
+        m_majorLines.push_back(toWorld(Vec2{v, static_cast<float>(half)}));
+
+        m_majorLines.push_back(toWorld(Vec2{-static_cast<float>(half), v}));
+        m_majorLines.push_back(toWorld(Vec2{static_cast<float>(half), v}));
     }
 
     m_xAxis.push_back(toWorld(Vec2{-static_cast<float>(half), 0.0f}));
