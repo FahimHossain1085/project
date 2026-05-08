@@ -7,6 +7,7 @@
 #include "scene_manager.hpp"
 #include "mouse_controller.hpp"
 #include "animation_system.hpp"
+#include "comparison_system.hpp"
 #include "visualization_system.hpp"
 #include "scene.hpp"
 #include "input.hpp"
@@ -32,6 +33,7 @@ private:
     InputController m_input;
     MouseController m_mouse;
     AnimationSystem m_animation;
+    AlgorithmComparisonSystem m_comparison;
     VisualizationSystem m_visualizer;
 
     static constexpr int kWindowWidth = 900;

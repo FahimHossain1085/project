@@ -74,9 +74,6 @@ void App::run()
     Vec4 xAxisColor{0.9f, 0.2f, 0.2f, 1.0f};
     Vec4 yAxisColor{0.2f, 0.9f, 0.3f, 1.0f};
     Vec4 algoColor{1.0f, 0.85f, 0.2f, 1.0f};
-    Vec4 ddaColor{0.2f, 0.8f, 1.0f, 1.0f};
-    Vec4 bresColor{1.0f, 0.4f, 0.4f, 1.0f};
-    Vec4 circleColor{0.9f, 0.85f, 0.2f, 1.0f};
 
     Mat3 view = Mat3::identity();
 
@@ -90,6 +87,7 @@ void App::run()
         m_input.update(m_window, m_scene, m_sceneManager, m_mouse);
         m_animation.update(deltaTime, m_sceneManager);
         m_visualizer.update(deltaTime, m_sceneManager);
+        m_comparison.update(deltaTime, m_scene, m_scene.compareMode());
 
         glClearColor(clearColor.r, clearColor.g, clearColor.b, clearColor.a);
         glClear(GL_COLOR_BUFFER_BIT);
@@ -109,14 +107,12 @@ void App::run()
 
         if (m_scene.compareMode())
         {
-            m_points.setPoints(m_scene.buildDdaPoints());
-            m_points.draw(mvp, ddaColor, 6.0f);
-
-            m_points.setPoints(m_scene.buildBresenhamPoints());
-            m_points.draw(mvp, bresColor, 6.0f);
-
-            m_points.setPoints(m_scene.buildCirclePoints());
-            m_points.draw(mvp, circleColor, 6.0f);
+            m_comparison.update(deltaTime, m_scene, true);
+            for (const ComparisonBatch& batch : m_comparison.batches())
+            {
+                m_points.setPoints(batch.points);
+                m_points.draw(mvp, batch.color, batch.pointSize);
+            }
         }
         else
         {
