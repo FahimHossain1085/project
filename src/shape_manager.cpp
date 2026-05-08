@@ -1,0 +1,62 @@
+#include "shape_manager.hpp"
+#include <algorithm>
+
+void ShapeManager::setGridHalfSize(int halfSize)
+{
+    m_gridHalfSize = std::max(1, halfSize);
+}
+
+int ShapeManager::gridHalfSize() const
+{
+    return m_gridHalfSize;
+}
+
+void ShapeManager::clear()
+{
+    m_shapes.clear();
+}
+
+void ShapeManager::addShape(std::unique_ptr<Shape> shape)
+{
+    if (shape)
+    {
+        m_shapes.push_back(std::move(shape));
+    }
+}
+
+const std::vector<std::unique_ptr<Shape>>& ShapeManager::shapes() const
+{
+    return m_shapes;
+}
+
+std::vector<ShapeRenderBatch> ShapeManager::buildRenderBatches() const
+{
+    std::vector<ShapeRenderBatch> batches;
+    float scale = 1.0f / static_cast<float>(m_gridHalfSize);
+
+    for (const auto& shape : m_shapes)
+    {
+        std::vector<Vec2> gridPoints = shape->buildPoints();
+        if (gridPoints.empty())
+        {
+            continue;
+        }
+
+        for (Vec2& p : gridPoints)
+        {
+            p.x *= scale;
+            p.y *= scale;
+        }
+
+        ShapeRenderBatch batch;
+        batch.points = std::move(gridPoints);
+        batch.color = shape->color();
+        batch.pointSize = shape->pointSize();
+        batch.shapeId = shape->id();
+        batch.type = shape->type();
+        batch.selected = shape->selected();
+        batches.push_back(std::move(batch));
+    }
+
+    return batches;
+}

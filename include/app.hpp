@@ -4,6 +4,7 @@
 #include "glfw3.h"
 #include "grid_renderer.hpp"
 #include "point_renderer.hpp"
+#include "shape_manager.hpp"
 #include "scene.hpp"
 #include "input.hpp"
 
@@ -21,6 +22,7 @@ private:
     GLFWwindow* m_window = nullptr;
     GridRenderer m_grid;
     PointRenderer m_points;
+    ShapeManager m_shapeManager;
     Scene m_scene;
     InputController m_input;
 

@@ -53,6 +53,8 @@ bool App::init()
     glfwGetFramebufferSize(m_window, &fbWidth, &fbHeight);
     handleResize(fbWidth, fbHeight);
 
+    m_shapeManager.setGridHalfSize(50);
+
     return true;
 }
 
@@ -104,6 +106,12 @@ void App::run()
         {
             m_points.setPoints(m_scene.buildAlgorithmPoints());
             m_points.draw(mvp, algoColor, 6.0f);
+        }
+
+        for (const ShapeRenderBatch& batch : m_shapeManager.buildRenderBatches())
+        {
+            m_points.setPoints(batch.points);
+            m_points.draw(view, batch.color, batch.pointSize);
         }
 
         glfwSwapBuffers(m_window);

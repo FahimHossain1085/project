@@ -1,0 +1,57 @@
+#pragma once
+
+#include <vector>
+#include "math2d.hpp"
+
+enum class ShapeType
+{
+    Line,
+    Circle,
+    Triangle,
+    Rectangle,
+    Polygon
+};
+
+enum class LineAlgorithm
+{
+    DDA,
+    Bresenham
+};
+
+class Shape
+{
+public:
+    explicit Shape(ShapeType type);
+    virtual ~Shape() = default;
+
+    ShapeType type() const;
+
+    void setId(int id);
+    int id() const;
+
+    void setColor(const Vec4& color);
+    const Vec4& color() const;
+
+    void setPointSize(float size);
+    float pointSize() const;
+
+    void setSelected(bool selected);
+    bool selected() const;
+
+    void setTransform(const Mat3& transform);
+    const Mat3& transform() const;
+    void resetTransform();
+
+    virtual std::vector<Vec2> buildPoints() const = 0;
+
+protected:
+    std::vector<Vec2> applyTransform(const std::vector<Vec2>& points) const;
+
+private:
+    ShapeType m_type;
+    int m_id = 0;
+    Vec4 m_color{1.0f, 1.0f, 1.0f, 1.0f};
+    float m_pointSize = 6.0f;
+    bool m_selected = false;
+    Mat3 m_transform = Mat3::identity();
+};
