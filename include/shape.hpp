@@ -46,6 +46,10 @@ public:
     void translate(float tx, float ty);
     void rotate(float degrees);
     void scale(float sx, float sy);
+    void reflectX();
+    void reflectY();
+    void reflectOrigin();
+    void reflectYEqualsX();
 
     virtual std::vector<Vec2> buildPoints() const = 0;
 

@@ -27,6 +27,10 @@ public:
     void translateSelected(float tx, float ty);
     void rotateSelected(float degrees);
     void scaleSelected(float sx, float sy);
+    void reflectSelectedX();
+    void reflectSelectedY();
+    void reflectSelectedOrigin();
+    void reflectSelectedYEqualsX();
 
     std::vector<ShapeRenderBatch> buildRenderBatches() const;
 

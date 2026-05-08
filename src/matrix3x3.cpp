@@ -56,6 +56,18 @@ Matrix3x3 Matrix3x3::reflection(bool reflectX, bool reflectY)
     return Matrix3x3::scaling(sx, sy);
 }
 
+Matrix3x3 Matrix3x3::reflectionOrigin()
+{
+    return Matrix3x3::scaling(-1.0f, -1.0f);
+}
+
+Matrix3x3 Matrix3x3::reflectionYEqualsX()
+{
+    return Matrix3x3{0.0f, 1.0f, 0.0f,
+                     1.0f, 0.0f, 0.0f,
+                     0.0f, 0.0f, 1.0f};
+}
+
 Matrix3x3 Matrix3x3::fromMat3(const Mat3& value)
 {
     Matrix3x3 out;

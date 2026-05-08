@@ -92,6 +92,34 @@ void Shape::scale(float sx, float sy)
     m_transform = next.toMat3();
 }
 
+void Shape::reflectX()
+{
+    Matrix3x3 current = Matrix3x3::fromMat3(m_transform);
+    Matrix3x3 next = Matrix3x3::multiply(Matrix3x3::reflection(true, false), current);
+    m_transform = next.toMat3();
+}
+
+void Shape::reflectY()
+{
+    Matrix3x3 current = Matrix3x3::fromMat3(m_transform);
+    Matrix3x3 next = Matrix3x3::multiply(Matrix3x3::reflection(false, true), current);
+    m_transform = next.toMat3();
+}
+
+void Shape::reflectOrigin()
+{
+    Matrix3x3 current = Matrix3x3::fromMat3(m_transform);
+    Matrix3x3 next = Matrix3x3::multiply(Matrix3x3::reflectionOrigin(), current);
+    m_transform = next.toMat3();
+}
+
+void Shape::reflectYEqualsX()
+{
+    Matrix3x3 current = Matrix3x3::fromMat3(m_transform);
+    Matrix3x3 next = Matrix3x3::multiply(Matrix3x3::reflectionYEqualsX(), current);
+    m_transform = next.toMat3();
+}
+
 std::vector<Vec2> Shape::applyTransform(const std::vector<Vec2>& points) const
 {
     std::vector<Vec2> out;

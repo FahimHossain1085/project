@@ -62,6 +62,50 @@ void ShapeManager::scaleSelected(float sx, float sy)
     }
 }
 
+void ShapeManager::reflectSelectedX()
+{
+    for (const auto& shape : m_shapes)
+    {
+        if (shape && shape->selected())
+        {
+            shape->reflectX();
+        }
+    }
+}
+
+void ShapeManager::reflectSelectedY()
+{
+    for (const auto& shape : m_shapes)
+    {
+        if (shape && shape->selected())
+        {
+            shape->reflectY();
+        }
+    }
+}
+
+void ShapeManager::reflectSelectedOrigin()
+{
+    for (const auto& shape : m_shapes)
+    {
+        if (shape && shape->selected())
+        {
+            shape->reflectOrigin();
+        }
+    }
+}
+
+void ShapeManager::reflectSelectedYEqualsX()
+{
+    for (const auto& shape : m_shapes)
+    {
+        if (shape && shape->selected())
+        {
+            shape->reflectYEqualsX();
+        }
+    }
+}
+
 std::vector<ShapeRenderBatch> ShapeManager::buildRenderBatches() const
 {
     std::vector<ShapeRenderBatch> batches;
