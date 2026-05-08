@@ -106,6 +106,17 @@ void ShapeManager::reflectSelectedYEqualsX()
     }
 }
 
+void ShapeManager::shearSelected(float shx, float shy)
+{
+    for (const auto& shape : m_shapes)
+    {
+        if (shape && shape->selected())
+        {
+            shape->shear(shx, shy);
+        }
+    }
+}
+
 std::vector<ShapeRenderBatch> ShapeManager::buildRenderBatches() const
 {
     std::vector<ShapeRenderBatch> batches;

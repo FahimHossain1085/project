@@ -50,6 +50,7 @@ public:
     void reflectY();
     void reflectOrigin();
     void reflectYEqualsX();
+    void shear(float shx, float shy);
 
     virtual std::vector<Vec2> buildPoints() const = 0;
 

@@ -31,6 +31,7 @@ public:
     void reflectSelectedY();
     void reflectSelectedOrigin();
     void reflectSelectedYEqualsX();
+    void shearSelected(float shx, float shy);
 
     std::vector<ShapeRenderBatch> buildRenderBatches() const;
 
