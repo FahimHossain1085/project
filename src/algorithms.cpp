@@ -80,6 +80,12 @@ std::vector<Vec2> bresenhamLine(const Vec2& start, const Vec2& end)
     return points;
 }
 
+std::vector<Vec2> BresenhamLine::generate(const Vec2& start, const Vec2& end)
+{
+    // Integer decision-based line rasterization (efficient, no floating-point steps).
+    return bresenhamLine(start, end);
+}
+
 static void addCircleOctants(std::vector<Vec2>& points, const Vec2& c, int x, int y)
 {
     points.push_back(Vec2{c.x + x, c.y + y});

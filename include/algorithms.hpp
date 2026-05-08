@@ -13,4 +13,11 @@ public:
 	static std::vector<Vec2> generate(const Vec2& start, const Vec2& end);
 };
 std::vector<Vec2> bresenhamLine(const Vec2& start, const Vec2& end);
+
+class BresenhamLine
+{
+public:
+	// Generates grid-space points using integer Bresenham between any two coordinates.
+	static std::vector<Vec2> generate(const Vec2& start, const Vec2& end);
+};
 std::vector<Vec2> midpointCircle(const Vec2& center, int radius);

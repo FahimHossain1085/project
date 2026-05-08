@@ -121,7 +121,7 @@ std::vector<Vec2> Scene::buildAlgorithmPoints() const
             gridPoints = DdaLine::generate(m_lineStart, m_lineEnd);
             break;
         case Algorithm::Bresenham:
-            gridPoints = bresenhamLine(m_lineStart, m_lineEnd);
+            gridPoints = BresenhamLine::generate(m_lineStart, m_lineEnd);
             break;
         case Algorithm::Circle:
             gridPoints = midpointCircle(m_circleCenter, m_circleRadius);
