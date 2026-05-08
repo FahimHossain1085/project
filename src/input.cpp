@@ -16,13 +16,39 @@ bool InputController::wasPressed(GLFWwindow* window, int key)
     return pressed;
 }
 
+void InputController::setMode(EditMode mode)
+{
+    if (m_mode == mode)
+    {
+        m_mode = EditMode::None;
+    }
+    else
+    {
+        m_mode = mode;
+    }
+}
+
 void InputController::update(GLFWwindow* window, Scene& scene, ShapeManager& shapes)
+{
+    handleGlobal(window);
+    handleAlgorithmSwitch(window, scene);
+    handleViewToggles(window, scene);
+    handleLineEditing(window, scene);
+    handleCircleEditing(window, scene);
+    handleShapeTransforms(window, shapes);
+    handleSceneTransforms(window, scene);
+}
+
+void InputController::handleGlobal(GLFWwindow* window)
 {
     if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS)
     {
         glfwSetWindowShouldClose(window, true);
     }
+}
 
+void InputController::handleAlgorithmSwitch(GLFWwindow* window, Scene& scene)
+{
     if (wasPressed(window, GLFW_KEY_1))
     {
         scene.setAlgorithm(Scene::Algorithm::DDA);
@@ -35,7 +61,10 @@ void InputController::update(GLFWwindow* window, Scene& scene, ShapeManager& sha
     {
         scene.setAlgorithm(Scene::Algorithm::Circle);
     }
+}
 
+void InputController::handleViewToggles(GLFWwindow* window, Scene& scene)
+{
     if (wasPressed(window, GLFW_KEY_G))
     {
         scene.toggleGrid();
@@ -52,19 +81,23 @@ void InputController::update(GLFWwindow* window, Scene& scene, ShapeManager& sha
     {
         scene.toggleCompareMode();
     }
+
     if (wasPressed(window, GLFW_KEY_T))
     {
-        m_translationMode = !m_translationMode;
+        setMode(EditMode::Translate);
     }
     if (wasPressed(window, GLFW_KEY_P))
     {
-        m_rotationMode = !m_rotationMode;
+        setMode(EditMode::Rotate);
     }
     if (wasPressed(window, GLFW_KEY_B))
     {
-        m_scalingMode = !m_scalingMode;
+        setMode(EditMode::Scale);
     }
+}
 
+void InputController::handleLineEditing(GLFWwindow* window, Scene& scene)
+{
     const int gridStep = 1;
     if (glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS)
     {
@@ -85,41 +118,50 @@ void InputController::update(GLFWwindow* window, Scene& scene, ShapeManager& sha
 
     if (scene.algorithm() == Scene::Algorithm::Circle)
     {
-        if (glfwGetKey(window, GLFW_KEY_I) == GLFW_PRESS)
-        {
-            scene.moveCircleCenter(0, gridStep);
-        }
-        if (glfwGetKey(window, GLFW_KEY_K) == GLFW_PRESS)
-        {
-            scene.moveCircleCenter(0, -gridStep);
-        }
-        if (glfwGetKey(window, GLFW_KEY_J) == GLFW_PRESS)
-        {
-            scene.moveCircleCenter(-gridStep, 0);
-        }
-        if (glfwGetKey(window, GLFW_KEY_L) == GLFW_PRESS)
-        {
-            scene.moveCircleCenter(gridStep, 0);
-        }
+        return;
     }
-    else
+
+    if (glfwGetKey(window, GLFW_KEY_I) == GLFW_PRESS)
     {
-        if (glfwGetKey(window, GLFW_KEY_I) == GLFW_PRESS)
-        {
-            scene.moveLineEnd(0, gridStep);
-        }
-        if (glfwGetKey(window, GLFW_KEY_K) == GLFW_PRESS)
-        {
-            scene.moveLineEnd(0, -gridStep);
-        }
-        if (glfwGetKey(window, GLFW_KEY_J) == GLFW_PRESS)
-        {
-            scene.moveLineEnd(-gridStep, 0);
-        }
-        if (glfwGetKey(window, GLFW_KEY_L) == GLFW_PRESS)
-        {
-            scene.moveLineEnd(gridStep, 0);
-        }
+        scene.moveLineEnd(0, gridStep);
+    }
+    if (glfwGetKey(window, GLFW_KEY_K) == GLFW_PRESS)
+    {
+        scene.moveLineEnd(0, -gridStep);
+    }
+    if (glfwGetKey(window, GLFW_KEY_J) == GLFW_PRESS)
+    {
+        scene.moveLineEnd(-gridStep, 0);
+    }
+    if (glfwGetKey(window, GLFW_KEY_L) == GLFW_PRESS)
+    {
+        scene.moveLineEnd(gridStep, 0);
+    }
+}
+
+void InputController::handleCircleEditing(GLFWwindow* window, Scene& scene)
+{
+    if (scene.algorithm() != Scene::Algorithm::Circle)
+    {
+        return;
+    }
+
+    const int gridStep = 1;
+    if (glfwGetKey(window, GLFW_KEY_I) == GLFW_PRESS)
+    {
+        scene.moveCircleCenter(0, gridStep);
+    }
+    if (glfwGetKey(window, GLFW_KEY_K) == GLFW_PRESS)
+    {
+        scene.moveCircleCenter(0, -gridStep);
+    }
+    if (glfwGetKey(window, GLFW_KEY_J) == GLFW_PRESS)
+    {
+        scene.moveCircleCenter(-gridStep, 0);
+    }
+    if (glfwGetKey(window, GLFW_KEY_L) == GLFW_PRESS)
+    {
+        scene.moveCircleCenter(gridStep, 0);
     }
 
     if (wasPressed(window, GLFW_KEY_LEFT_BRACKET))
@@ -130,11 +172,14 @@ void InputController::update(GLFWwindow* window, Scene& scene, ShapeManager& sha
     {
         scene.changeCircleRadius(1);
     }
+}
 
+void InputController::handleShapeTransforms(GLFWwindow* window, ShapeManager& shapes)
+{
     const bool shiftHeld = (glfwGetKey(window, GLFW_KEY_LEFT_SHIFT) == GLFW_PRESS) ||
                            (glfwGetKey(window, GLFW_KEY_RIGHT_SHIFT) == GLFW_PRESS);
 
-    if (m_scalingMode)
+    if (m_mode == EditMode::Scale)
     {
         const float scaleStep = shiftHeld ? 0.1f : 0.02f;
         float sx = 1.0f;
@@ -161,8 +206,10 @@ void InputController::update(GLFWwindow* window, Scene& scene, ShapeManager& sha
         {
             shapes.scaleSelected(sx, sy);
         }
+        return;
     }
-    else if (m_rotationMode)
+
+    if (m_mode == EditMode::Rotate)
     {
         const float rotateStep = shiftHeld ? 10.0f : 2.0f;
         if (glfwGetKey(window, GLFW_KEY_LEFT) == GLFW_PRESS)
@@ -181,8 +228,10 @@ void InputController::update(GLFWwindow* window, Scene& scene, ShapeManager& sha
         {
             shapes.rotateSelected(-rotateStep);
         }
+        return;
     }
-    else if (m_translationMode)
+
+    if (m_mode == EditMode::Translate)
     {
         const float translateStep = shiftHeld ? 3.0f : 1.0f;
         if (glfwGetKey(window, GLFW_KEY_LEFT) == GLFW_PRESS)
@@ -202,25 +251,31 @@ void InputController::update(GLFWwindow* window, Scene& scene, ShapeManager& sha
             shapes.translateSelected(0.0f, -translateStep);
         }
     }
-    else
+}
+
+void InputController::handleSceneTransforms(GLFWwindow* window, Scene& scene)
+{
+    if (m_mode != EditMode::None)
     {
-        const float sceneTranslateStep = 0.02f;
-        if (glfwGetKey(window, GLFW_KEY_LEFT) == GLFW_PRESS)
-        {
-            scene.nudgeTranslation(-sceneTranslateStep, 0.0f);
-        }
-        if (glfwGetKey(window, GLFW_KEY_RIGHT) == GLFW_PRESS)
-        {
-            scene.nudgeTranslation(sceneTranslateStep, 0.0f);
-        }
-        if (glfwGetKey(window, GLFW_KEY_UP) == GLFW_PRESS)
-        {
-            scene.nudgeTranslation(0.0f, sceneTranslateStep);
-        }
-        if (glfwGetKey(window, GLFW_KEY_DOWN) == GLFW_PRESS)
-        {
-            scene.nudgeTranslation(0.0f, -sceneTranslateStep);
-        }
+        return;
+    }
+
+    const float sceneTranslateStep = 0.02f;
+    if (glfwGetKey(window, GLFW_KEY_LEFT) == GLFW_PRESS)
+    {
+        scene.nudgeTranslation(-sceneTranslateStep, 0.0f);
+    }
+    if (glfwGetKey(window, GLFW_KEY_RIGHT) == GLFW_PRESS)
+    {
+        scene.nudgeTranslation(sceneTranslateStep, 0.0f);
+    }
+    if (glfwGetKey(window, GLFW_KEY_UP) == GLFW_PRESS)
+    {
+        scene.nudgeTranslation(0.0f, sceneTranslateStep);
+    }
+    if (glfwGetKey(window, GLFW_KEY_DOWN) == GLFW_PRESS)
+    {
+        scene.nudgeTranslation(0.0f, -sceneTranslateStep);
     }
 
     const float rotateStep = 2.0f;

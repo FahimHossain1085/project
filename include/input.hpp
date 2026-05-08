@@ -12,10 +12,25 @@ public:
     void update(GLFWwindow* window, Scene& scene, ShapeManager& shapes);
 
 private:
+    enum class EditMode
+    {
+        None,
+        Translate,
+        Rotate,
+        Scale
+    };
+
     bool wasPressed(GLFWwindow* window, int key);
+    void setMode(EditMode mode);
+
+    void handleGlobal(GLFWwindow* window);
+    void handleAlgorithmSwitch(GLFWwindow* window, Scene& scene);
+    void handleViewToggles(GLFWwindow* window, Scene& scene);
+    void handleLineEditing(GLFWwindow* window, Scene& scene);
+    void handleCircleEditing(GLFWwindow* window, Scene& scene);
+    void handleShapeTransforms(GLFWwindow* window, ShapeManager& shapes);
+    void handleSceneTransforms(GLFWwindow* window, Scene& scene);
 
     bool m_prevKeys[GLFW_KEY_LAST + 1] = {};
-    bool m_translationMode = false;
-    bool m_rotationMode = false;
-    bool m_scalingMode = false;
+    EditMode m_mode = EditMode::None;
 };
