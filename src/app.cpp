@@ -59,6 +59,11 @@ bool App::init()
     m_mouse.attach(&m_scene, &m_sceneManager);
     m_mouse.setGridHalfSize(50);
 
+    m_animation.setEnabled(true);
+    m_animation.setRotationSpeed(30.0f);
+    m_animation.setScaleSpeed(1.0f);
+    m_animation.setScaleAmplitude(0.15f);
+
     return true;
 }
 
@@ -75,9 +80,15 @@ void App::run()
 
     Mat3 view = Mat3::identity();
 
+    double lastTime = glfwGetTime();
     while (!glfwWindowShouldClose(m_window))
     {
+        double now = glfwGetTime();
+        float deltaTime = static_cast<float>(now - lastTime);
+        lastTime = now;
+
         m_input.update(m_window, m_scene, m_sceneManager, m_mouse);
+        m_animation.update(deltaTime, m_sceneManager);
 
         glClearColor(clearColor.r, clearColor.g, clearColor.b, clearColor.a);
         glClear(GL_COLOR_BUFFER_BIT);
