@@ -54,3 +54,8 @@ std::vector<Vec2> LineShape::buildPoints() const
 
     return applyTransform(points);
 }
+
+std::vector<Vec2> LineShape::controlPoints() const
+{
+    return {m_start, m_end};
+}

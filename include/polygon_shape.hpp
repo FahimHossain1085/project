@@ -16,6 +16,7 @@ public:
     LineAlgorithm algorithm() const;
 
     std::vector<Vec2> buildPoints() const override;
+    std::vector<Vec2> controlPoints() const override;
 
 protected:
     PolygonShape(ShapeType type, const std::vector<Vec2>& vertices, LineAlgorithm algorithm);

@@ -89,6 +89,7 @@ void App::run()
 
         m_input.update(m_window, m_scene, m_sceneManager, m_mouse);
         m_animation.update(deltaTime, m_sceneManager);
+        m_visualizer.update(deltaTime, m_sceneManager);
 
         glClearColor(clearColor.r, clearColor.g, clearColor.b, clearColor.a);
         glClear(GL_COLOR_BUFFER_BIT);

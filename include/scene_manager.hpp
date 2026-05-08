@@ -18,6 +18,7 @@ public:
 
     int activeShapeId() const;
     Shape* activeShape();
+    const Shape* activeShape() const;
 
     void translateSelected(float tx, float ty);
     void rotateSelected(float degrees);

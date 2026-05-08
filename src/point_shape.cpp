@@ -22,3 +22,8 @@ std::vector<Vec2> PointShape::buildPoints() const
     points.push_back(m_position);
     return applyTransform(points);
 }
+
+std::vector<Vec2> PointShape::controlPoints() const
+{
+    return {m_position};
+}

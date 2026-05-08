@@ -62,6 +62,11 @@ std::vector<Vec2> PolygonShape::buildPoints() const
     return applyTransform(points);
 }
 
+std::vector<Vec2> PolygonShape::controlPoints() const
+{
+    return m_vertices;
+}
+
 std::vector<Vec2> PolygonShape::buildEdgePoints(const Vec2& a, const Vec2& b) const
 {
     switch (m_algorithm)

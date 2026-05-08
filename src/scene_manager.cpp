@@ -90,6 +90,18 @@ Shape* SceneManager::activeShape()
     return nullptr;
 }
 
+const Shape* SceneManager::activeShape() const
+{
+    for (const auto& shape : m_shapes.shapes())
+    {
+        if (shape && shape->id() == m_activeId)
+        {
+            return shape.get();
+        }
+    }
+    return nullptr;
+}
+
 void SceneManager::translateSelected(float tx, float ty)
 {
     m_shapes.translateSelected(tx, ty);

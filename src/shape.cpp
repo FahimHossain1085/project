@@ -164,3 +164,8 @@ std::vector<Vec2> Shape::applyTransform(const std::vector<Vec2>& points) const
     }
     return out;
 }
+
+std::vector<Vec2> Shape::controlPoints() const
+{
+    return {};
+}

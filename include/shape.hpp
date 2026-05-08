@@ -58,6 +58,7 @@ public:
     void shear(float shx, float shy);
 
     virtual std::vector<Vec2> buildPoints() const = 0;
+    virtual std::vector<Vec2> controlPoints() const;
 
 protected:
     std::vector<Vec2> applyTransform(const std::vector<Vec2>& points) const;

@@ -33,3 +33,9 @@ std::vector<Vec2> CircleShape::buildPoints() const
     std::vector<Vec2> points = MidpointCircle::generate(m_center, m_radius);
     return applyTransform(points);
 }
+
+std::vector<Vec2> CircleShape::controlPoints() const
+{
+    Vec2 edge{m_center.x + static_cast<float>(m_radius), m_center.y};
+    return {m_center, edge};
+}
