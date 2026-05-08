@@ -28,11 +28,12 @@ void InputController::setMode(EditMode mode)
     }
 }
 
-void InputController::update(GLFWwindow* window, Scene& scene, ShapeManager& shapes)
+void InputController::update(GLFWwindow* window, Scene& scene, ShapeManager& shapes, MouseController& mouse)
 {
     handleGlobal(window);
     handleAlgorithmSwitch(window, scene);
-    handleViewToggles(window, scene);
+    handleViewToggles(window, scene, mouse);
+    handleToolSwitch(window, mouse);
     handleLineEditing(window, scene);
     handleCircleEditing(window, scene);
     handleShapeTransforms(window, shapes);
@@ -63,7 +64,7 @@ void InputController::handleAlgorithmSwitch(GLFWwindow* window, Scene& scene)
     }
 }
 
-void InputController::handleViewToggles(GLFWwindow* window, Scene& scene)
+void InputController::handleViewToggles(GLFWwindow* window, Scene& scene, MouseController& mouse)
 {
     if (wasPressed(window, GLFW_KEY_G))
     {
@@ -93,6 +94,35 @@ void InputController::handleViewToggles(GLFWwindow* window, Scene& scene)
     if (wasPressed(window, GLFW_KEY_B))
     {
         setMode(EditMode::Scale);
+    }
+
+    if (wasPressed(window, GLFW_KEY_0))
+    {
+        mouse.setTool(MouseController::Tool::Select);
+    }
+}
+
+void InputController::handleToolSwitch(GLFWwindow* window, MouseController& mouse)
+{
+    if (wasPressed(window, GLFW_KEY_4))
+    {
+        mouse.setTool(MouseController::Tool::Point);
+    }
+    if (wasPressed(window, GLFW_KEY_5))
+    {
+        mouse.setTool(MouseController::Tool::Line);
+    }
+    if (wasPressed(window, GLFW_KEY_6))
+    {
+        mouse.setTool(MouseController::Tool::Circle);
+    }
+    if (wasPressed(window, GLFW_KEY_7))
+    {
+        mouse.setTool(MouseController::Tool::Rectangle);
+    }
+    if (wasPressed(window, GLFW_KEY_8))
+    {
+        mouse.setTool(MouseController::Tool::Polygon);
     }
 }
 

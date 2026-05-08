@@ -28,6 +28,8 @@ bool App::init()
     glfwMakeContextCurrent(m_window);
     glfwSetWindowUserPointer(m_window, this);
     glfwSetFramebufferSizeCallback(m_window, framebufferSizeCallback);
+    glfwSetCursorPosCallback(m_window, cursorPosCallback);
+    glfwSetMouseButtonCallback(m_window, mouseButtonCallback);
 
     if (!gladLoadGLLoader(reinterpret_cast<GLADloadproc>(glfwGetProcAddress)))
     {
@@ -54,6 +56,8 @@ bool App::init()
     handleResize(fbWidth, fbHeight);
 
     m_shapeManager.setGridHalfSize(50);
+    m_mouse.attach(&m_scene, &m_shapeManager);
+    m_mouse.setGridHalfSize(50);
 
     return true;
 }
@@ -73,7 +77,7 @@ void App::run()
 
     while (!glfwWindowShouldClose(m_window))
     {
-        m_input.update(m_window, m_scene, m_shapeManager);
+        m_input.update(m_window, m_scene, m_shapeManager, m_mouse);
 
         glClearColor(clearColor.r, clearColor.g, clearColor.b, clearColor.a);
         glClear(GL_COLOR_BUFFER_BIT);
@@ -114,6 +118,12 @@ void App::run()
             m_points.draw(view, batch.color, batch.pointSize);
         }
 
+        if (m_mouse.hasPreview())
+        {
+            m_points.setPoints(m_mouse.previewWorldPoints());
+            m_points.draw(view, Vec4{0.9f, 0.9f, 0.9f, 1.0f}, 4.0f);
+        }
+
         glfwSwapBuffers(m_window);
         glfwPollEvents();
     }
@@ -143,8 +153,27 @@ void App::framebufferSizeCallback(GLFWwindow* window, int width, int height)
     }
 }
 
+void App::cursorPosCallback(GLFWwindow* window, double xpos, double ypos)
+{
+    App* app = reinterpret_cast<App*>(glfwGetWindowUserPointer(window));
+    if (app)
+    {
+        app->m_mouse.onCursorPos(window, xpos, ypos);
+    }
+}
+
+void App::mouseButtonCallback(GLFWwindow* window, int button, int action, int mods)
+{
+    App* app = reinterpret_cast<App*>(glfwGetWindowUserPointer(window));
+    if (app)
+    {
+        app->m_mouse.onMouseButton(window, button, action, mods);
+    }
+}
+
 void App::handleResize(int width, int height)
 {
     m_grid.setViewport(width, height);
     m_points.setViewport(width, height);
+    m_mouse.setViewport(width, height);
 }

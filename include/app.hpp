@@ -5,6 +5,7 @@
 #include "grid_renderer.hpp"
 #include "point_renderer.hpp"
 #include "shape_manager.hpp"
+#include "mouse_controller.hpp"
 #include "scene.hpp"
 #include "input.hpp"
 
@@ -17,6 +18,8 @@ public:
 
 private:
     static void framebufferSizeCallback(GLFWwindow* window, int width, int height);
+    static void cursorPosCallback(GLFWwindow* window, double xpos, double ypos);
+    static void mouseButtonCallback(GLFWwindow* window, int button, int action, int mods);
     void handleResize(int width, int height);
 
     GLFWwindow* m_window = nullptr;
@@ -25,6 +28,7 @@ private:
     ShapeManager m_shapeManager;
     Scene m_scene;
     InputController m_input;
+    MouseController m_mouse;
 
     static constexpr int kWindowWidth = 900;
     static constexpr int kWindowHeight = 700;

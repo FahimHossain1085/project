@@ -3,13 +3,14 @@
 #include "glfw3.h"
 #include "scene.hpp"
 #include "shape_manager.hpp"
+#include "mouse_controller.hpp"
 
 class InputController
 {
 public:
     InputController();
 
-    void update(GLFWwindow* window, Scene& scene, ShapeManager& shapes);
+    void update(GLFWwindow* window, Scene& scene, ShapeManager& shapes, MouseController& mouse);
 
 private:
     enum class EditMode
@@ -25,7 +26,8 @@ private:
 
     void handleGlobal(GLFWwindow* window);
     void handleAlgorithmSwitch(GLFWwindow* window, Scene& scene);
-    void handleViewToggles(GLFWwindow* window, Scene& scene);
+    void handleViewToggles(GLFWwindow* window, Scene& scene, MouseController& mouse);
+    void handleToolSwitch(GLFWwindow* window, MouseController& mouse);
     void handleLineEditing(GLFWwindow* window, Scene& scene);
     void handleCircleEditing(GLFWwindow* window, Scene& scene);
     void handleShapeTransforms(GLFWwindow* window, ShapeManager& shapes);

@@ -7,6 +7,7 @@
 
 enum class ShapeType
 {
+    Point,
     Line,
     Circle,
     Triangle,

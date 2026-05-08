@@ -29,6 +29,57 @@ const std::vector<std::unique_ptr<Shape>>& ShapeManager::shapes() const
     return m_shapes;
 }
 
+void ShapeManager::clearSelection()
+{
+    for (const auto& shape : m_shapes)
+    {
+        if (shape)
+        {
+            shape->setSelected(false);
+        }
+    }
+}
+
+bool ShapeManager::selectNearest(const Vec2& gridPoint, float threshold)
+{
+    int bestId = -1;
+    float bestDist2 = threshold * threshold;
+
+    for (const auto& shape : m_shapes)
+    {
+        if (!shape)
+        {
+            continue;
+        }
+
+        const std::vector<Vec2> points = shape->buildPoints();
+        for (const Vec2& p : points)
+        {
+            float dx = p.x - gridPoint.x;
+            float dy = p.y - gridPoint.y;
+            float dist2 = dx * dx + dy * dy;
+            if (dist2 <= bestDist2)
+            {
+                bestDist2 = dist2;
+                bestId = shape->id();
+            }
+        }
+    }
+
+    bool found = false;
+    for (const auto& shape : m_shapes)
+    {
+        if (shape)
+        {
+            bool selected = shape->id() == bestId && bestId != -1;
+            shape->setSelected(selected);
+            found = found || selected;
+        }
+    }
+
+    return found;
+}
+
 void ShapeManager::translateSelected(float tx, float ty)
 {
     for (const auto& shape : m_shapes)
