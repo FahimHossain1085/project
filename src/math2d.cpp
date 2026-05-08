@@ -1,5 +1,15 @@
 #include "math2d.hpp"
 
+Vec3 Vec3::point(float px, float py)
+{
+    return Vec3{px, py, 1.0f};
+}
+
+Vec3 Vec3::direction(float dx, float dy)
+{
+    return Vec3{dx, dy, 0.0f};
+}
+
 Mat3 Mat3::identity()
 {
     return Mat3{1.0f, 0.0f, 0.0f,
@@ -46,6 +56,23 @@ Mat3 Mat3::reflection(bool reflectX, bool reflectY)
     return Mat3::scaling(sx, sy);
 }
 
+Mat3 Mat3::reflectionOrigin()
+{
+    return Mat3::scaling(-1.0f, -1.0f);
+}
+
+Mat3 Mat3::reflectionYEqualsX()
+{
+    return Mat3{0.0f, 1.0f, 0.0f,
+                1.0f, 0.0f, 0.0f,
+                0.0f, 0.0f, 1.0f};
+}
+
+Mat3 Mat3::fromMat3(const Mat3& value)
+{
+    return value;
+}
+
 Mat3 Mat3::multiply(const Mat3& a, const Mat3& b)
 {
     Mat3 result = Mat3::identity();
@@ -66,8 +93,24 @@ Mat3 Mat3::multiply(const Mat3& a, const Mat3& b)
 
 Vec2 Mat3::apply(const Vec2& v) const
 {
-    Vec2 out;
-    out.x = m[0] * v.x + m[3] * v.y + m[6];
-    out.y = m[1] * v.x + m[4] * v.y + m[7];
+    return applyToPoint(v);
+}
+
+Vec3 Mat3::apply(const Vec3& v) const
+{
+    Vec3 out;
+    out.x = m[0] * v.x + m[3] * v.y + m[6] * v.w;
+    out.y = m[1] * v.x + m[4] * v.y + m[7] * v.w;
+    out.w = m[2] * v.x + m[5] * v.y + m[8] * v.w;
     return out;
+}
+
+Vec2 Mat3::applyToPoint(const Vec2& v) const
+{
+    Vec3 out = apply(Vec3::point(v.x, v.y));
+    if (out.w != 0.0f)
+    {
+        return Vec2{out.x / out.w, out.y / out.w};
+    }
+    return Vec2{out.x, out.y};
 }

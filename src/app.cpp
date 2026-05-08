@@ -64,21 +64,22 @@ bool App::init()
     m_animation.setScaleSpeed(1.0f);
     m_animation.setScaleAmplitude(0.15f);
 
+    GridSettings gridSettings;
+    gridSettings.halfSize = 50;
+    gridSettings.minorStep = 1;
+    gridSettings.majorStep = 5;
+    gridSettings.originSize = 3;
+    m_grid.setSettings(gridSettings);
+
+    m_labelPoints = m_labels.buildAxisLabels(0.96f, 0.06f);
+    m_renderer.setTheme(m_theme);
+    m_renderer.setLabelPoints(m_labelPoints);
+
     return true;
 }
 
 void App::run()
 {
-    Vec4 clearColor{0.06f, 0.07f, 0.1f, 1.0f};
-    Vec4 minorGridColor{0.18f, 0.2f, 0.24f, 1.0f};
-    Vec4 majorGridColor{0.25f, 0.28f, 0.34f, 1.0f};
-    Vec4 xAxisColor{0.92f, 0.28f, 0.28f, 1.0f};
-    Vec4 yAxisColor{0.28f, 0.9f, 0.4f, 1.0f};
-    Vec4 algoColor{1.0f, 0.85f, 0.2f, 1.0f};
-    Vec4 labelColor{0.85f, 0.9f, 0.95f, 1.0f};
-    Vec4 ghostColor{0.6f, 0.65f, 0.7f, 1.0f};
-    Vec4 selectedGlow{0.95f, 0.95f, 1.0f, 1.0f};
-
     Mat3 view = Mat3::identity();
 
     double lastTime = glfwGetTime();
@@ -93,89 +94,14 @@ void App::run()
         m_visualizer.update(deltaTime, m_sceneManager);
         m_comparison.update(deltaTime, m_scene, m_scene.compareMode());
 
-        glClearColor(clearColor.r, clearColor.g, clearColor.b, clearColor.a);
+        const Theme& theme = m_renderer.theme();
+        glClearColor(theme.clearColor.r, theme.clearColor.g, theme.clearColor.b, theme.clearColor.a);
         glClear(GL_COLOR_BUFFER_BIT);
-
-        if (m_scene.showGrid())
-        {
-            m_grid.drawMinorGrid(view, minorGridColor, 1.0f);
-            m_grid.drawMajorGrid(view, majorGridColor, 1.0f);
-        }
-        if (m_scene.showAxes())
-        {
-            m_grid.drawAxes(view, xAxisColor, yAxisColor, 2.0f);
-            m_grid.drawOrigin(view, Vec4{0.95f, 0.75f, 0.25f, 1.0f}, 3.0f);
-        }
-
-        std::vector<Vec2> labelPoints = m_labels.buildAxisLabels(0.96f, 0.06f);
-        if (!labelPoints.empty())
-        {
-            m_points.setPoints(labelPoints);
-            m_points.draw(view, labelColor, 4.0f);
-        }
 
         Mat3 model = m_scene.modelMatrix();
         Mat3 mvp = Mat3::multiply(view, model);
 
-        if (m_scene.compareMode())
-        {
-            m_comparison.update(deltaTime, m_scene, true);
-            for (const ComparisonBatch& batch : m_comparison.batches())
-            {
-                m_points.setPoints(batch.points);
-                m_points.draw(mvp, batch.color, batch.pointSize);
-            }
-        }
-        else
-        {
-            m_points.setPoints(m_scene.buildAlgorithmPoints());
-            m_points.draw(mvp, algoColor, 6.0f);
-        }
-
-        for (const ShapeRenderBatch& batch : m_sceneManager.buildRenderBatches())
-        {
-            if (batch.selected)
-            {
-                m_points.setPoints(batch.points);
-                m_points.draw(view, selectedGlow, batch.pointSize + 2.0f);
-            }
-
-            m_points.setPoints(batch.points);
-            m_points.draw(view, batch.color, batch.pointSize);
-        }
-
-        const Shape* activeShape = m_sceneManager.activeShape();
-        if (activeShape)
-        {
-            std::vector<Vec2> control = activeShape->controlPoints();
-            if (!control.empty())
-            {
-                std::vector<Vec2> originalWorld;
-                std::vector<Vec2> transformedWorld;
-                originalWorld.reserve(control.size());
-                transformedWorld.reserve(control.size());
-                float scale = 1.0f / static_cast<float>(m_sceneManager.gridHalfSize());
-
-                for (const Vec2& p : control)
-                {
-                    Vec2 world{p.x * scale, p.y * scale};
-                    originalWorld.push_back(world);
-                    Vec2 transformed = activeShape->transform().apply(p);
-                    transformedWorld.push_back(Vec2{transformed.x * scale, transformed.y * scale});
-                }
-
-                m_points.setPoints(originalWorld);
-                m_points.draw(view, ghostColor, 5.0f);
-                m_points.setPoints(transformedWorld);
-                m_points.draw(view, Vec4{1.0f, 0.75f, 0.35f, 1.0f}, 6.0f);
-            }
-        }
-
-        if (m_mouse.hasPreview())
-        {
-            m_points.setPoints(m_mouse.previewWorldPoints());
-            m_points.draw(view, Vec4{0.9f, 0.9f, 0.9f, 1.0f}, 4.0f);
-        }
+        m_renderer.render(m_grid, m_points, m_scene, m_sceneManager, m_mouse, m_comparison, view, mvp);
 
         glfwSwapBuffers(m_window);
         glfwPollEvents();

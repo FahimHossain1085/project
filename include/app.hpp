@@ -10,6 +10,9 @@
 #include "comparison_system.hpp"
 #include "label_renderer.hpp"
 #include "visualization_system.hpp"
+#include "render_system.hpp"
+#include "theme.hpp"
+#include <vector>
 #include "scene.hpp"
 #include "input.hpp"
 
@@ -37,6 +40,9 @@ private:
     AlgorithmComparisonSystem m_comparison;
     VisualizationSystem m_visualizer;
     LabelRenderer m_labels;
+    RenderSystem m_renderer;
+    Theme m_theme;
+    std::vector<Vec2> m_labelPoints;
 
     static constexpr int kWindowWidth = 900;
     static constexpr int kWindowHeight = 700;

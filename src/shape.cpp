@@ -58,12 +58,12 @@ void Shape::setTransform(const Mat3& transform)
 
 void Shape::setTransform(const Matrix3x3& transform)
 {
-    m_transform = transform.toMat3();
+    m_transform = transform;
 }
 
 void Shape::setTransform(const TransformChain& chain)
 {
-    m_transform = chain.compose().toMat3();
+    m_transform = chain.compose();
 }
 
 const Mat3& Shape::transform() const
@@ -78,80 +78,70 @@ void Shape::resetTransform()
 
 void Shape::translate(float tx, float ty)
 {
-    Matrix3x3 current = Matrix3x3::fromMat3(m_transform);
-    Matrix3x3 next = Matrix3x3::multiply(Matrix3x3::translation(tx, ty), current);
-    m_transform = next.toMat3();
+    Mat3 next = Mat3::multiply(Mat3::translation(tx, ty), m_transform);
+    m_transform = next;
 }
 
 void Shape::rotate(float degrees)
 {
-    Matrix3x3 current = Matrix3x3::fromMat3(m_transform);
-    Matrix3x3 next = Matrix3x3::multiply(Matrix3x3::rotation(degrees), current);
-    m_transform = next.toMat3();
+    Mat3 next = Mat3::multiply(Mat3::rotation(degrees), m_transform);
+    m_transform = next;
 }
 
 void Shape::rotateAround(const Vec2& pivot, float degrees)
 {
-    Matrix3x3 current = Matrix3x3::fromMat3(m_transform);
-    Matrix3x3 toOrigin = Matrix3x3::translation(-pivot.x, -pivot.y);
-    Matrix3x3 back = Matrix3x3::translation(pivot.x, pivot.y);
-    Matrix3x3 rotation = Matrix3x3::rotation(degrees);
-    Matrix3x3 chained = Matrix3x3::multiply(back, Matrix3x3::multiply(rotation, toOrigin));
-    Matrix3x3 next = Matrix3x3::multiply(chained, current);
-    m_transform = next.toMat3();
+    Mat3 toOrigin = Mat3::translation(-pivot.x, -pivot.y);
+    Mat3 back = Mat3::translation(pivot.x, pivot.y);
+    Mat3 rotation = Mat3::rotation(degrees);
+    Mat3 chained = Mat3::multiply(back, Mat3::multiply(rotation, toOrigin));
+    Mat3 next = Mat3::multiply(chained, m_transform);
+    m_transform = next;
 }
 
 void Shape::scale(float sx, float sy)
 {
-    Matrix3x3 current = Matrix3x3::fromMat3(m_transform);
-    Matrix3x3 next = Matrix3x3::multiply(Matrix3x3::scaling(sx, sy), current);
-    m_transform = next.toMat3();
+    Mat3 next = Mat3::multiply(Mat3::scaling(sx, sy), m_transform);
+    m_transform = next;
 }
 
 void Shape::scaleAround(const Vec2& pivot, float sx, float sy)
 {
-    Matrix3x3 current = Matrix3x3::fromMat3(m_transform);
-    Matrix3x3 toOrigin = Matrix3x3::translation(-pivot.x, -pivot.y);
-    Matrix3x3 back = Matrix3x3::translation(pivot.x, pivot.y);
-    Matrix3x3 scale = Matrix3x3::scaling(sx, sy);
-    Matrix3x3 chained = Matrix3x3::multiply(back, Matrix3x3::multiply(scale, toOrigin));
-    Matrix3x3 next = Matrix3x3::multiply(chained, current);
-    m_transform = next.toMat3();
+    Mat3 toOrigin = Mat3::translation(-pivot.x, -pivot.y);
+    Mat3 back = Mat3::translation(pivot.x, pivot.y);
+    Mat3 scale = Mat3::scaling(sx, sy);
+    Mat3 chained = Mat3::multiply(back, Mat3::multiply(scale, toOrigin));
+    Mat3 next = Mat3::multiply(chained, m_transform);
+    m_transform = next;
 }
 
 void Shape::reflectX()
 {
-    Matrix3x3 current = Matrix3x3::fromMat3(m_transform);
-    Matrix3x3 next = Matrix3x3::multiply(Matrix3x3::reflection(true, false), current);
-    m_transform = next.toMat3();
+    Mat3 next = Mat3::multiply(Mat3::reflection(true, false), m_transform);
+    m_transform = next;
 }
 
 void Shape::reflectY()
 {
-    Matrix3x3 current = Matrix3x3::fromMat3(m_transform);
-    Matrix3x3 next = Matrix3x3::multiply(Matrix3x3::reflection(false, true), current);
-    m_transform = next.toMat3();
+    Mat3 next = Mat3::multiply(Mat3::reflection(false, true), m_transform);
+    m_transform = next;
 }
 
 void Shape::reflectOrigin()
 {
-    Matrix3x3 current = Matrix3x3::fromMat3(m_transform);
-    Matrix3x3 next = Matrix3x3::multiply(Matrix3x3::reflectionOrigin(), current);
-    m_transform = next.toMat3();
+    Mat3 next = Mat3::multiply(Mat3::reflectionOrigin(), m_transform);
+    m_transform = next;
 }
 
 void Shape::reflectYEqualsX()
 {
-    Matrix3x3 current = Matrix3x3::fromMat3(m_transform);
-    Matrix3x3 next = Matrix3x3::multiply(Matrix3x3::reflectionYEqualsX(), current);
-    m_transform = next.toMat3();
+    Mat3 next = Mat3::multiply(Mat3::reflectionYEqualsX(), m_transform);
+    m_transform = next;
 }
 
 void Shape::shear(float shx, float shy)
 {
-    Matrix3x3 current = Matrix3x3::fromMat3(m_transform);
-    Matrix3x3 next = Matrix3x3::multiply(Matrix3x3::shear(shx, shy), current);
-    m_transform = next.toMat3();
+    Mat3 next = Mat3::multiply(Mat3::shear(shx, shy), m_transform);
+    m_transform = next;
 }
 
 std::vector<Vec2> Shape::applyTransform(const std::vector<Vec2>& points) const
