@@ -51,6 +51,17 @@ void ShapeManager::rotateSelected(float degrees)
     }
 }
 
+void ShapeManager::rotateSelectedAround(const Vec2& pivot, float degrees)
+{
+    for (const auto& shape : m_shapes)
+    {
+        if (shape && shape->selected())
+        {
+            shape->rotateAround(pivot, degrees);
+        }
+    }
+}
+
 void ShapeManager::scaleSelected(float sx, float sy)
 {
     for (const auto& shape : m_shapes)

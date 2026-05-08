@@ -85,6 +85,17 @@ void Shape::rotate(float degrees)
     m_transform = next.toMat3();
 }
 
+void Shape::rotateAround(const Vec2& pivot, float degrees)
+{
+    Matrix3x3 current = Matrix3x3::fromMat3(m_transform);
+    Matrix3x3 toOrigin = Matrix3x3::translation(-pivot.x, -pivot.y);
+    Matrix3x3 back = Matrix3x3::translation(pivot.x, pivot.y);
+    Matrix3x3 rotation = Matrix3x3::rotation(degrees);
+    Matrix3x3 chained = Matrix3x3::multiply(back, Matrix3x3::multiply(rotation, toOrigin));
+    Matrix3x3 next = Matrix3x3::multiply(chained, current);
+    m_transform = next.toMat3();
+}
+
 void Shape::scale(float sx, float sy)
 {
     Matrix3x3 current = Matrix3x3::fromMat3(m_transform);

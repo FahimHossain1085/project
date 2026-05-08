@@ -3,6 +3,7 @@
 #include <memory>
 #include <vector>
 #include "shape.hpp"
+#include "math2d.hpp"
 
 struct ShapeRenderBatch
 {
@@ -26,6 +27,7 @@ public:
     const std::vector<std::unique_ptr<Shape>>& shapes() const;
     void translateSelected(float tx, float ty);
     void rotateSelected(float degrees);
+    void rotateSelectedAround(const Vec2& pivot, float degrees);
     void scaleSelected(float sx, float sy);
     void reflectSelectedX();
     void reflectSelectedY();

@@ -45,6 +45,7 @@ public:
     void resetTransform();
     void translate(float tx, float ty);
     void rotate(float degrees);
+    void rotateAround(const Vec2& pivot, float degrees);
     void scale(float sx, float sy);
     void reflectX();
     void reflectY();
