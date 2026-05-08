@@ -26,6 +26,7 @@ bool App::init()
     }
 
     glfwMakeContextCurrent(m_window);
+    glfwSetWindowUserPointer(m_window, this);
     glfwSetFramebufferSizeCallback(m_window, framebufferSizeCallback);
 
     if (!gladLoadGLLoader(reinterpret_cast<GLADloadproc>(glfwGetProcAddress)))
@@ -35,11 +36,22 @@ bool App::init()
     }
 
     std::string shaderError;
-    if (!m_renderer.init(&shaderError))
+    if (!m_grid.init("shaders/grid.vert", "shaders/grid.frag", &shaderError))
     {
-        std::cout << "Failed to initialize renderer: " << shaderError << std::endl;
+        std::cout << "Failed to initialize grid renderer: " << shaderError << std::endl;
         return false;
     }
+
+    if (!m_points.init("shaders/points.vert", "shaders/points.frag", &shaderError))
+    {
+        std::cout << "Failed to initialize point renderer: " << shaderError << std::endl;
+        return false;
+    }
+
+    int fbWidth = 0;
+    int fbHeight = 0;
+    glfwGetFramebufferSize(m_window, &fbWidth, &fbHeight);
+    handleResize(fbWidth, fbHeight);
 
     return true;
 }
@@ -58,21 +70,23 @@ void App::run()
     {
         m_input.update(m_window, m_scene);
 
-        m_renderer.beginFrame(clearColor);
+        glClearColor(clearColor.r, clearColor.g, clearColor.b, clearColor.a);
+        glClear(GL_COLOR_BUFFER_BIT);
 
         if (m_scene.showGrid())
         {
-            m_renderer.drawLines(m_scene.buildGridLines(), view, gridColor, 1.0f);
+            m_grid.drawGrid(view, gridColor, 1.0f);
         }
         if (m_scene.showAxes())
         {
-            m_renderer.drawLines(m_scene.buildXAxisLines(), view, xAxisColor, 2.0f);
-            m_renderer.drawLines(m_scene.buildYAxisLines(), view, yAxisColor, 2.0f);
+            m_grid.drawAxes(view, xAxisColor, yAxisColor, 2.0f);
+            m_grid.drawOrigin(view, Vec4{1.0f, 0.7f, 0.2f, 1.0f}, 3.0f);
         }
 
         Mat3 model = m_scene.modelMatrix();
         Mat3 mvp = Mat3::multiply(view, model);
-        m_renderer.drawPoints(m_scene.buildAlgorithmPoints(), mvp, algoColor, 6.0f);
+        m_points.setPoints(m_scene.buildAlgorithmPoints());
+        m_points.draw(mvp, algoColor, 6.0f);
 
         glfwSwapBuffers(m_window);
         glfwPollEvents();
@@ -81,7 +95,8 @@ void App::run()
 
 void App::shutdown()
 {
-    m_renderer.shutdown();
+    m_grid.shutdown();
+    m_points.shutdown();
 
     if (m_window)
     {
@@ -95,4 +110,15 @@ void App::shutdown()
 void App::framebufferSizeCallback(GLFWwindow* window, int width, int height)
 {
     glViewport(0, 0, width, height);
+    App* app = reinterpret_cast<App*>(glfwGetWindowUserPointer(window));
+    if (app)
+    {
+        app->handleResize(width, height);
+    }
+}
+
+void App::handleResize(int width, int height)
+{
+    m_grid.setViewport(width, height);
+    m_points.setViewport(width, height);
 }

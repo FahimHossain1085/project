@@ -3,11 +3,13 @@
 static const char* kVertexShader = "#version 330 core\n"
     "layout (location = 0) in vec2 aPos;\n"
     "uniform mat3 uMvp;\n"
+    "uniform vec2 uAspect;\n"
     "uniform float uPointSize;\n"
     "void main()\n"
     "{\n"
     "    vec3 world = uMvp * vec3(aPos, 1.0);\n"
-    "    gl_Position = vec4(world.xy, 0.0, 1.0);\n"
+    "    vec2 ndc = vec2(world.x * uAspect.x, world.y * uAspect.y);\n"
+    "    gl_Position = vec4(ndc, 0.0, 1.0);\n"
     "    gl_PointSize = uPointSize;\n"
     "}\n";
 
@@ -56,6 +58,26 @@ void Renderer::shutdown()
     }
 }
 
+void Renderer::setViewport(int width, int height)
+{
+    if (width <= 0 || height <= 0)
+    {
+        m_aspect = Vec2{1.0f, 1.0f};
+        return;
+    }
+
+    float w = static_cast<float>(width);
+    float h = static_cast<float>(height);
+    if (w >= h)
+    {
+        m_aspect = Vec2{h / w, 1.0f};
+    }
+    else
+    {
+        m_aspect = Vec2{1.0f, w / h};
+    }
+}
+
 void Renderer::beginFrame(const Vec4& clearColor)
 {
     glClearColor(clearColor.r, clearColor.g, clearColor.b, clearColor.a);
@@ -72,6 +94,7 @@ void Renderer::drawPoints(const std::vector<Vec2>& points, const Mat3& mvp, cons
     uploadVertices(points);
     m_shader.use();
     m_shader.setMat3("uMvp", mvp);
+    m_shader.setVec2("uAspect", m_aspect);
     m_shader.setVec4("uColor", color);
     m_shader.setFloat("uPointSize", pointSize);
 
@@ -89,6 +112,7 @@ void Renderer::drawLines(const std::vector<Vec2>& lines, const Mat3& mvp, const 
     uploadVertices(lines);
     m_shader.use();
     m_shader.setMat3("uMvp", mvp);
+    m_shader.setVec2("uAspect", m_aspect);
     m_shader.setVec4("uColor", color);
     m_shader.setFloat("uPointSize", 1.0f);
 

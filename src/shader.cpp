@@ -1,4 +1,42 @@
 #include "shader.hpp"
+#include <fstream>
+#include <sstream>
+static bool readFileText(const char* path, std::string* out)
+{
+    if (!out)
+    {
+        return false;
+    }
+
+    std::ifstream file(path);
+    if (!file.is_open())
+    {
+        return false;
+    }
+
+    std::ostringstream buffer;
+    buffer << file.rdbuf();
+    *out = buffer.str();
+    return true;
+}
+
+bool Shader::loadFromFiles(const char* vertexPath, const char* fragmentPath, std::string* error)
+{
+    std::string vertexSource;
+    std::string fragmentSource;
+
+    if (!readFileText(vertexPath, &vertexSource) || !readFileText(fragmentPath, &fragmentSource))
+    {
+        if (error)
+        {
+            *error = "Failed to read shader files.";
+        }
+        return false;
+    }
+
+    return loadFromSource(vertexSource.c_str(), fragmentSource.c_str(), error);
+}
+
 
 static bool compileShader(unsigned int shader, const char* source, std::string* error)
 {
@@ -87,6 +125,15 @@ void Shader::setMat3(const char* name, const Mat3& value) const
     if (loc >= 0)
     {
         glUniformMatrix3fv(loc, 1, GL_FALSE, value.m);
+    }
+}
+
+void Shader::setVec2(const char* name, const Vec2& value) const
+{
+    int loc = glGetUniformLocation(m_program, name);
+    if (loc >= 0)
+    {
+        glUniform2f(loc, value.x, value.y);
     }
 }
 
