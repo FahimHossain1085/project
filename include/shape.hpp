@@ -47,6 +47,7 @@ public:
     void rotate(float degrees);
     void rotateAround(const Vec2& pivot, float degrees);
     void scale(float sx, float sy);
+    void scaleAround(const Vec2& pivot, float sx, float sy);
     void reflectX();
     void reflectY();
     void reflectOrigin();

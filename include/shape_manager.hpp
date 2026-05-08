@@ -29,6 +29,7 @@ public:
     void rotateSelected(float degrees);
     void rotateSelectedAround(const Vec2& pivot, float degrees);
     void scaleSelected(float sx, float sy);
+    void scaleSelectedAround(const Vec2& pivot, float sx, float sy);
     void reflectSelectedX();
     void reflectSelectedY();
     void reflectSelectedOrigin();

@@ -73,6 +73,17 @@ void ShapeManager::scaleSelected(float sx, float sy)
     }
 }
 
+void ShapeManager::scaleSelectedAround(const Vec2& pivot, float sx, float sy)
+{
+    for (const auto& shape : m_shapes)
+    {
+        if (shape && shape->selected())
+        {
+            shape->scaleAround(pivot, sx, sy);
+        }
+    }
+}
+
 void ShapeManager::reflectSelectedX()
 {
     for (const auto& shape : m_shapes)
