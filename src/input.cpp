@@ -16,7 +16,7 @@ bool InputController::wasPressed(GLFWwindow* window, int key)
     return pressed;
 }
 
-void InputController::update(GLFWwindow* window, Scene& scene)
+void InputController::update(GLFWwindow* window, Scene& scene, ShapeManager& shapes)
 {
     if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS)
     {
@@ -51,6 +51,10 @@ void InputController::update(GLFWwindow* window, Scene& scene)
     if (wasPressed(window, GLFW_KEY_C))
     {
         scene.toggleCompareMode();
+    }
+    if (wasPressed(window, GLFW_KEY_T))
+    {
+        m_translationMode = !m_translationMode;
     }
 
     const int gridStep = 1;
@@ -119,22 +123,48 @@ void InputController::update(GLFWwindow* window, Scene& scene)
         scene.changeCircleRadius(1);
     }
 
-    const float translateStep = 0.02f;
-    if (glfwGetKey(window, GLFW_KEY_LEFT) == GLFW_PRESS)
+    const bool shiftHeld = (glfwGetKey(window, GLFW_KEY_LEFT_SHIFT) == GLFW_PRESS) ||
+                           (glfwGetKey(window, GLFW_KEY_RIGHT_SHIFT) == GLFW_PRESS);
+    const float translateStep = shiftHeld ? 3.0f : 1.0f;
+
+    if (m_translationMode)
     {
-        scene.nudgeTranslation(-translateStep, 0.0f);
+        if (glfwGetKey(window, GLFW_KEY_LEFT) == GLFW_PRESS)
+        {
+            shapes.translateSelected(-translateStep, 0.0f);
+        }
+        if (glfwGetKey(window, GLFW_KEY_RIGHT) == GLFW_PRESS)
+        {
+            shapes.translateSelected(translateStep, 0.0f);
+        }
+        if (glfwGetKey(window, GLFW_KEY_UP) == GLFW_PRESS)
+        {
+            shapes.translateSelected(0.0f, translateStep);
+        }
+        if (glfwGetKey(window, GLFW_KEY_DOWN) == GLFW_PRESS)
+        {
+            shapes.translateSelected(0.0f, -translateStep);
+        }
     }
-    if (glfwGetKey(window, GLFW_KEY_RIGHT) == GLFW_PRESS)
+    else
     {
-        scene.nudgeTranslation(translateStep, 0.0f);
-    }
-    if (glfwGetKey(window, GLFW_KEY_UP) == GLFW_PRESS)
-    {
-        scene.nudgeTranslation(0.0f, translateStep);
-    }
-    if (glfwGetKey(window, GLFW_KEY_DOWN) == GLFW_PRESS)
-    {
-        scene.nudgeTranslation(0.0f, -translateStep);
+        const float sceneTranslateStep = 0.02f;
+        if (glfwGetKey(window, GLFW_KEY_LEFT) == GLFW_PRESS)
+        {
+            scene.nudgeTranslation(-sceneTranslateStep, 0.0f);
+        }
+        if (glfwGetKey(window, GLFW_KEY_RIGHT) == GLFW_PRESS)
+        {
+            scene.nudgeTranslation(sceneTranslateStep, 0.0f);
+        }
+        if (glfwGetKey(window, GLFW_KEY_UP) == GLFW_PRESS)
+        {
+            scene.nudgeTranslation(0.0f, sceneTranslateStep);
+        }
+        if (glfwGetKey(window, GLFW_KEY_DOWN) == GLFW_PRESS)
+        {
+            scene.nudgeTranslation(0.0f, -sceneTranslateStep);
+        }
     }
 
     const float rotateStep = 2.0f;

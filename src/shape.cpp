@@ -1,4 +1,5 @@
 #include "shape.hpp"
+#include "matrix3x3.hpp"
 
 Shape::Shape(ShapeType type)
     : m_type(type)
@@ -68,6 +69,13 @@ const Mat3& Shape::transform() const
 void Shape::resetTransform()
 {
     m_transform = Mat3::identity();
+}
+
+void Shape::translate(float tx, float ty)
+{
+    Matrix3x3 current = Matrix3x3::fromMat3(m_transform);
+    Matrix3x3 next = Matrix3x3::multiply(Matrix3x3::translation(tx, ty), current);
+    m_transform = next.toMat3();
 }
 
 std::vector<Vec2> Shape::applyTransform(const std::vector<Vec2>& points) const

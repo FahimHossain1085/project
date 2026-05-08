@@ -29,6 +29,17 @@ const std::vector<std::unique_ptr<Shape>>& ShapeManager::shapes() const
     return m_shapes;
 }
 
+void ShapeManager::translateSelected(float tx, float ty)
+{
+    for (const auto& shape : m_shapes)
+    {
+        if (shape && shape->selected())
+        {
+            shape->translate(tx, ty);
+        }
+    }
+}
+
 std::vector<ShapeRenderBatch> ShapeManager::buildRenderBatches() const
 {
     std::vector<ShapeRenderBatch> batches;

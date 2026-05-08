@@ -73,7 +73,7 @@ void App::run()
 
     while (!glfwWindowShouldClose(m_window))
     {
-        m_input.update(m_window, m_scene);
+        m_input.update(m_window, m_scene, m_shapeManager);
 
         glClearColor(clearColor.r, clearColor.g, clearColor.b, clearColor.a);
         glClear(GL_COLOR_BUFFER_BIT);

@@ -56,6 +56,16 @@ Matrix3x3 Matrix3x3::reflection(bool reflectX, bool reflectY)
     return Matrix3x3::scaling(sx, sy);
 }
 
+Matrix3x3 Matrix3x3::fromMat3(const Mat3& value)
+{
+    Matrix3x3 out;
+    for (int i = 0; i < 9; ++i)
+    {
+        out.m[i] = value.m[i];
+    }
+    return out;
+}
+
 Matrix3x3 Matrix3x3::multiply(const Matrix3x3& a, const Matrix3x3& b)
 {
     Matrix3x3 result = Matrix3x3::identity();

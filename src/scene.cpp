@@ -36,6 +36,16 @@ Scene::Algorithm Scene::algorithm() const
     return m_algorithm;
 }
 
+void Scene::toggleCompareMode()
+{
+    m_compareMode = !m_compareMode;
+}
+
+bool Scene::compareMode() const
+{
+    return m_compareMode;
+}
+
 void Scene::toggleGrid()
 {
     m_showGrid = !m_showGrid;
@@ -114,29 +124,22 @@ void Scene::changeCircleRadius(int dr)
 
 std::vector<Vec2> Scene::buildAlgorithmPoints() const
 {
-    std::vector<Vec2> gridPoints;
+    return buildWorldPoints(m_algorithm);
+}
 
-    switch (m_algorithm)
-    {
-        case Algorithm::DDA:
-            gridPoints = DdaLine::generate(m_lineStart, m_lineEnd);
-            break;
-        case Algorithm::Bresenham:
-            gridPoints = BresenhamLine::generate(m_lineStart, m_lineEnd);
-            break;
-        case Algorithm::Circle:
-            gridPoints = MidpointCircle::generate(m_circleCenter, m_circleRadius);
-            break;
-    }
+std::vector<Vec2> Scene::buildDdaPoints() const
+{
+    return buildWorldPoints(Algorithm::DDA);
+}
 
-    std::vector<Vec2> worldPoints;
-    worldPoints.reserve(gridPoints.size());
-    for (const Vec2& p : gridPoints)
-    {
-        worldPoints.push_back(toWorld(p));
-    }
+std::vector<Vec2> Scene::buildBresenhamPoints() const
+{
+    return buildWorldPoints(Algorithm::Bresenham);
+}
 
-    return worldPoints;
+std::vector<Vec2> Scene::buildCirclePoints() const
+{
+    return buildWorldPoints(Algorithm::Circle);
 }
 
 std::vector<Vec2> Scene::buildGridLines() const
@@ -193,4 +196,31 @@ Vec2 Scene::toWorld(const Vec2& gridPoint) const
 {
     float scale = 1.0f / static_cast<float>(kGridHalfSize);
     return Vec2{gridPoint.x * scale, gridPoint.y * scale};
+}
+
+std::vector<Vec2> Scene::buildWorldPoints(Algorithm algo) const
+{
+    std::vector<Vec2> gridPoints;
+
+    switch (algo)
+    {
+        case Algorithm::DDA:
+            gridPoints = DdaLine::generate(m_lineStart, m_lineEnd);
+            break;
+        case Algorithm::Bresenham:
+            gridPoints = BresenhamLine::generate(m_lineStart, m_lineEnd);
+            break;
+        case Algorithm::Circle:
+            gridPoints = MidpointCircle::generate(m_circleCenter, m_circleRadius);
+            break;
+    }
+
+    std::vector<Vec2> worldPoints;
+    worldPoints.reserve(gridPoints.size());
+    for (const Vec2& p : gridPoints)
+    {
+        worldPoints.push_back(toWorld(p));
+    }
+
+    return worldPoints;
 }

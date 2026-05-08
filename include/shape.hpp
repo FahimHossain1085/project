@@ -43,6 +43,7 @@ public:
     void setTransform(const Matrix3x3& transform);
     const Mat3& transform() const;
     void resetTransform();
+    void translate(float tx, float ty);
 
     virtual std::vector<Vec2> buildPoints() const = 0;
 

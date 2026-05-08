@@ -24,6 +24,7 @@ public:
     static Matrix3x3 scaling(float sx, float sy);
     static Matrix3x3 shear(float shx, float shy);
     static Matrix3x3 reflection(bool reflectX, bool reflectY);
+    static Matrix3x3 fromMat3(const Mat3& value);
 
     static Matrix3x3 multiply(const Matrix3x3& a, const Matrix3x3& b);
 

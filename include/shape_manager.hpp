@@ -24,6 +24,7 @@ public:
     void addShape(std::unique_ptr<Shape> shape);
 
     const std::vector<std::unique_ptr<Shape>>& shapes() const;
+    void translateSelected(float tx, float ty);
 
     std::vector<ShapeRenderBatch> buildRenderBatches() const;
 
