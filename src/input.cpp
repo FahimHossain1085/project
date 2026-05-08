@@ -28,7 +28,7 @@ void InputController::setMode(EditMode mode)
     }
 }
 
-void InputController::update(GLFWwindow* window, Scene& scene, ShapeManager& shapes, MouseController& mouse)
+void InputController::update(GLFWwindow* window, Scene& scene, SceneManager& sceneManager, MouseController& mouse)
 {
     handleGlobal(window);
     handleAlgorithmSwitch(window, scene);
@@ -36,7 +36,7 @@ void InputController::update(GLFWwindow* window, Scene& scene, ShapeManager& sha
     handleToolSwitch(window, mouse);
     handleLineEditing(window, scene);
     handleCircleEditing(window, scene);
-    handleShapeTransforms(window, shapes);
+    handleShapeTransforms(window, sceneManager);
     handleSceneTransforms(window, scene);
 }
 
@@ -204,7 +204,7 @@ void InputController::handleCircleEditing(GLFWwindow* window, Scene& scene)
     }
 }
 
-void InputController::handleShapeTransforms(GLFWwindow* window, ShapeManager& shapes)
+void InputController::handleShapeTransforms(GLFWwindow* window, SceneManager& sceneManager)
 {
     const bool shiftHeld = (glfwGetKey(window, GLFW_KEY_LEFT_SHIFT) == GLFW_PRESS) ||
                            (glfwGetKey(window, GLFW_KEY_RIGHT_SHIFT) == GLFW_PRESS);
@@ -234,7 +234,7 @@ void InputController::handleShapeTransforms(GLFWwindow* window, ShapeManager& sh
 
         if (sx != 1.0f || sy != 1.0f)
         {
-            shapes.scaleSelected(sx, sy);
+            sceneManager.scaleSelected(sx, sy);
         }
         return;
     }
@@ -244,19 +244,19 @@ void InputController::handleShapeTransforms(GLFWwindow* window, ShapeManager& sh
         const float rotateStep = shiftHeld ? 10.0f : 2.0f;
         if (glfwGetKey(window, GLFW_KEY_LEFT) == GLFW_PRESS)
         {
-            shapes.rotateSelected(rotateStep);
+            sceneManager.rotateSelected(rotateStep);
         }
         if (glfwGetKey(window, GLFW_KEY_RIGHT) == GLFW_PRESS)
         {
-            shapes.rotateSelected(-rotateStep);
+            sceneManager.rotateSelected(-rotateStep);
         }
         if (glfwGetKey(window, GLFW_KEY_UP) == GLFW_PRESS)
         {
-            shapes.rotateSelected(rotateStep);
+            sceneManager.rotateSelected(rotateStep);
         }
         if (glfwGetKey(window, GLFW_KEY_DOWN) == GLFW_PRESS)
         {
-            shapes.rotateSelected(-rotateStep);
+            sceneManager.rotateSelected(-rotateStep);
         }
         return;
     }
@@ -266,19 +266,19 @@ void InputController::handleShapeTransforms(GLFWwindow* window, ShapeManager& sh
         const float translateStep = shiftHeld ? 3.0f : 1.0f;
         if (glfwGetKey(window, GLFW_KEY_LEFT) == GLFW_PRESS)
         {
-            shapes.translateSelected(-translateStep, 0.0f);
+            sceneManager.translateSelected(-translateStep, 0.0f);
         }
         if (glfwGetKey(window, GLFW_KEY_RIGHT) == GLFW_PRESS)
         {
-            shapes.translateSelected(translateStep, 0.0f);
+            sceneManager.translateSelected(translateStep, 0.0f);
         }
         if (glfwGetKey(window, GLFW_KEY_UP) == GLFW_PRESS)
         {
-            shapes.translateSelected(0.0f, translateStep);
+            sceneManager.translateSelected(0.0f, translateStep);
         }
         if (glfwGetKey(window, GLFW_KEY_DOWN) == GLFW_PRESS)
         {
-            shapes.translateSelected(0.0f, -translateStep);
+            sceneManager.translateSelected(0.0f, -translateStep);
         }
     }
 }

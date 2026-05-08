@@ -25,8 +25,11 @@ public:
     void addShape(std::unique_ptr<Shape> shape);
 
     const std::vector<std::unique_ptr<Shape>>& shapes() const;
+    std::vector<std::unique_ptr<Shape>>& shapes();
     void clearSelection();
     bool selectNearest(const Vec2& gridPoint, float threshold);
+    int selectedId() const;
+    bool removeShapeById(int id);
     void translateSelected(float tx, float ty);
     void rotateSelected(float degrees);
     void rotateSelectedAround(const Vec2& pivot, float degrees);

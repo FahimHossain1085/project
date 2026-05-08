@@ -4,7 +4,7 @@
 #include "glfw3.h"
 #include "math2d.hpp"
 #include "scene.hpp"
-#include "shape_manager.hpp"
+#include "scene_manager.hpp"
 
 class MouseController
 {
@@ -19,7 +19,7 @@ public:
         Polygon
     };
 
-    void attach(Scene* scene, ShapeManager* shapes);
+    void attach(Scene* scene, SceneManager* shapes);
     void setViewport(int width, int height);
     void setGridHalfSize(int halfSize);
 
@@ -40,7 +40,7 @@ private:
     void clearPreview();
 
     Scene* m_scene = nullptr;
-    ShapeManager* m_shapes = nullptr;
+    SceneManager* m_shapes = nullptr;
 
     Tool m_tool = Tool::Select;
     bool m_drawing = false;

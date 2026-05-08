@@ -2,7 +2,7 @@
 
 #include "glfw3.h"
 #include "scene.hpp"
-#include "shape_manager.hpp"
+#include "scene_manager.hpp"
 #include "mouse_controller.hpp"
 
 class InputController
@@ -10,7 +10,7 @@ class InputController
 public:
     InputController();
 
-    void update(GLFWwindow* window, Scene& scene, ShapeManager& shapes, MouseController& mouse);
+    void update(GLFWwindow* window, Scene& scene, SceneManager& sceneManager, MouseController& mouse);
 
 private:
     enum class EditMode
@@ -30,7 +30,7 @@ private:
     void handleToolSwitch(GLFWwindow* window, MouseController& mouse);
     void handleLineEditing(GLFWwindow* window, Scene& scene);
     void handleCircleEditing(GLFWwindow* window, Scene& scene);
-    void handleShapeTransforms(GLFWwindow* window, ShapeManager& shapes);
+    void handleShapeTransforms(GLFWwindow* window, SceneManager& sceneManager);
     void handleSceneTransforms(GLFWwindow* window, Scene& scene);
 
     bool m_prevKeys[GLFW_KEY_LAST + 1] = {};

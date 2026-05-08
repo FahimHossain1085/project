@@ -5,7 +5,7 @@
 #include "polygon_shape.hpp"
 #include <cmath>
 
-void MouseController::attach(Scene* scene, ShapeManager* shapes)
+void MouseController::attach(Scene* scene, SceneManager* shapes)
 {
     m_scene = scene;
     m_shapes = shapes;

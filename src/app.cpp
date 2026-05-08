@@ -55,8 +55,8 @@ bool App::init()
     glfwGetFramebufferSize(m_window, &fbWidth, &fbHeight);
     handleResize(fbWidth, fbHeight);
 
-    m_shapeManager.setGridHalfSize(50);
-    m_mouse.attach(&m_scene, &m_shapeManager);
+    m_sceneManager.setGridHalfSize(50);
+    m_mouse.attach(&m_scene, &m_sceneManager);
     m_mouse.setGridHalfSize(50);
 
     return true;
@@ -77,7 +77,7 @@ void App::run()
 
     while (!glfwWindowShouldClose(m_window))
     {
-        m_input.update(m_window, m_scene, m_shapeManager, m_mouse);
+        m_input.update(m_window, m_scene, m_sceneManager, m_mouse);
 
         glClearColor(clearColor.r, clearColor.g, clearColor.b, clearColor.a);
         glClear(GL_COLOR_BUFFER_BIT);
@@ -112,7 +112,7 @@ void App::run()
             m_points.draw(mvp, algoColor, 6.0f);
         }
 
-        for (const ShapeRenderBatch& batch : m_shapeManager.buildRenderBatches())
+        for (const ShapeRenderBatch& batch : m_sceneManager.buildRenderBatches())
         {
             m_points.setPoints(batch.points);
             m_points.draw(view, batch.color, batch.pointSize);

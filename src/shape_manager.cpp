@@ -29,6 +29,11 @@ const std::vector<std::unique_ptr<Shape>>& ShapeManager::shapes() const
     return m_shapes;
 }
 
+std::vector<std::unique_ptr<Shape>>& ShapeManager::shapes()
+{
+    return m_shapes;
+}
+
 void ShapeManager::clearSelection()
 {
     for (const auto& shape : m_shapes)
@@ -78,6 +83,31 @@ bool ShapeManager::selectNearest(const Vec2& gridPoint, float threshold)
     }
 
     return found;
+}
+
+int ShapeManager::selectedId() const
+{
+    for (const auto& shape : m_shapes)
+    {
+        if (shape && shape->selected())
+        {
+            return shape->id();
+        }
+    }
+    return -1;
+}
+
+bool ShapeManager::removeShapeById(int id)
+{
+    auto it = std::remove_if(m_shapes.begin(), m_shapes.end(),
+        [id](const std::unique_ptr<Shape>& shape)
+        {
+            return shape && shape->id() == id;
+        });
+
+    bool removed = it != m_shapes.end();
+    m_shapes.erase(it, m_shapes.end());
+    return removed;
 }
 
 void ShapeManager::translateSelected(float tx, float ty)
