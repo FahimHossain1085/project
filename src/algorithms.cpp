@@ -36,6 +36,11 @@ std::vector<Vec2> ddaLine(const Vec2& start, const Vec2& end)
     return points;
 }
 
+std::vector<Vec2> DdaLine::generate(const Vec2& start, const Vec2& end)
+{
+    return ddaLine(start, end);
+}
+
 std::vector<Vec2> bresenhamLine(const Vec2& start, const Vec2& end)
 {
     std::vector<Vec2> points;

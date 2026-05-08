@@ -118,7 +118,7 @@ std::vector<Vec2> Scene::buildAlgorithmPoints() const
     switch (m_algorithm)
     {
         case Algorithm::DDA:
-            gridPoints = ddaLine(m_lineStart, m_lineEnd);
+            gridPoints = DdaLine::generate(m_lineStart, m_lineEnd);
             break;
         case Algorithm::Bresenham:
             gridPoints = bresenhamLine(m_lineStart, m_lineEnd);
