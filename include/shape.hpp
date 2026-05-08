@@ -42,7 +42,6 @@ public:
     bool selected() const;
 
     void setTransform(const Mat3& transform);
-    void setTransform(const Matrix3x3& transform);
     void setTransform(const TransformChain& chain);
     const Mat3& transform() const;
     void resetTransform();
