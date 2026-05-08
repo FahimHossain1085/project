@@ -40,6 +40,28 @@ void ShapeManager::translateSelected(float tx, float ty)
     }
 }
 
+void ShapeManager::rotateSelected(float degrees)
+{
+    for (const auto& shape : m_shapes)
+    {
+        if (shape && shape->selected())
+        {
+            shape->rotate(degrees);
+        }
+    }
+}
+
+void ShapeManager::scaleSelected(float sx, float sy)
+{
+    for (const auto& shape : m_shapes)
+    {
+        if (shape && shape->selected())
+        {
+            shape->scale(sx, sy);
+        }
+    }
+}
+
 std::vector<ShapeRenderBatch> ShapeManager::buildRenderBatches() const
 {
     std::vector<ShapeRenderBatch> batches;

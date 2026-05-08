@@ -56,6 +56,14 @@ void InputController::update(GLFWwindow* window, Scene& scene, ShapeManager& sha
     {
         m_translationMode = !m_translationMode;
     }
+    if (wasPressed(window, GLFW_KEY_P))
+    {
+        m_rotationMode = !m_rotationMode;
+    }
+    if (wasPressed(window, GLFW_KEY_B))
+    {
+        m_scalingMode = !m_scalingMode;
+    }
 
     const int gridStep = 1;
     if (glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS)
@@ -125,10 +133,58 @@ void InputController::update(GLFWwindow* window, Scene& scene, ShapeManager& sha
 
     const bool shiftHeld = (glfwGetKey(window, GLFW_KEY_LEFT_SHIFT) == GLFW_PRESS) ||
                            (glfwGetKey(window, GLFW_KEY_RIGHT_SHIFT) == GLFW_PRESS);
-    const float translateStep = shiftHeld ? 3.0f : 1.0f;
 
-    if (m_translationMode)
+    if (m_scalingMode)
     {
+        const float scaleStep = shiftHeld ? 0.1f : 0.02f;
+        float sx = 1.0f;
+        float sy = 1.0f;
+
+        if (glfwGetKey(window, GLFW_KEY_LEFT) == GLFW_PRESS)
+        {
+            sx -= scaleStep;
+        }
+        if (glfwGetKey(window, GLFW_KEY_RIGHT) == GLFW_PRESS)
+        {
+            sx += scaleStep;
+        }
+        if (glfwGetKey(window, GLFW_KEY_UP) == GLFW_PRESS)
+        {
+            sy += scaleStep;
+        }
+        if (glfwGetKey(window, GLFW_KEY_DOWN) == GLFW_PRESS)
+        {
+            sy -= scaleStep;
+        }
+
+        if (sx != 1.0f || sy != 1.0f)
+        {
+            shapes.scaleSelected(sx, sy);
+        }
+    }
+    else if (m_rotationMode)
+    {
+        const float rotateStep = shiftHeld ? 10.0f : 2.0f;
+        if (glfwGetKey(window, GLFW_KEY_LEFT) == GLFW_PRESS)
+        {
+            shapes.rotateSelected(rotateStep);
+        }
+        if (glfwGetKey(window, GLFW_KEY_RIGHT) == GLFW_PRESS)
+        {
+            shapes.rotateSelected(-rotateStep);
+        }
+        if (glfwGetKey(window, GLFW_KEY_UP) == GLFW_PRESS)
+        {
+            shapes.rotateSelected(rotateStep);
+        }
+        if (glfwGetKey(window, GLFW_KEY_DOWN) == GLFW_PRESS)
+        {
+            shapes.rotateSelected(-rotateStep);
+        }
+    }
+    else if (m_translationMode)
+    {
+        const float translateStep = shiftHeld ? 3.0f : 1.0f;
         if (glfwGetKey(window, GLFW_KEY_LEFT) == GLFW_PRESS)
         {
             shapes.translateSelected(-translateStep, 0.0f);

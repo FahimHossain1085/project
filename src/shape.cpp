@@ -78,6 +78,20 @@ void Shape::translate(float tx, float ty)
     m_transform = next.toMat3();
 }
 
+void Shape::rotate(float degrees)
+{
+    Matrix3x3 current = Matrix3x3::fromMat3(m_transform);
+    Matrix3x3 next = Matrix3x3::multiply(Matrix3x3::rotation(degrees), current);
+    m_transform = next.toMat3();
+}
+
+void Shape::scale(float sx, float sy)
+{
+    Matrix3x3 current = Matrix3x3::fromMat3(m_transform);
+    Matrix3x3 next = Matrix3x3::multiply(Matrix3x3::scaling(sx, sy), current);
+    m_transform = next.toMat3();
+}
+
 std::vector<Vec2> Shape::applyTransform(const std::vector<Vec2>& points) const
 {
     std::vector<Vec2> out;

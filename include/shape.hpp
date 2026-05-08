@@ -44,6 +44,8 @@ public:
     const Mat3& transform() const;
     void resetTransform();
     void translate(float tx, float ty);
+    void rotate(float degrees);
+    void scale(float sx, float sy);
 
     virtual std::vector<Vec2> buildPoints() const = 0;
 

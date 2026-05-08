@@ -25,6 +25,8 @@ public:
 
     const std::vector<std::unique_ptr<Shape>>& shapes() const;
     void translateSelected(float tx, float ty);
+    void rotateSelected(float degrees);
+    void scaleSelected(float sx, float sy);
 
     std::vector<ShapeRenderBatch> buildRenderBatches() const;
 
