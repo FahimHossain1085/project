@@ -55,6 +55,11 @@ void Shape::setTransform(const Mat3& transform)
     m_transform = transform;
 }
 
+void Shape::setTransform(const Matrix3x3& transform)
+{
+    m_transform = transform.toMat3();
+}
+
 const Mat3& Shape::transform() const
 {
     return m_transform;

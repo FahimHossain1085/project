@@ -2,6 +2,7 @@
 
 #include <vector>
 #include "math2d.hpp"
+#include "matrix3x3.hpp"
 
 enum class ShapeType
 {
@@ -39,6 +40,7 @@ public:
     bool selected() const;
 
     void setTransform(const Mat3& transform);
+    void setTransform(const Matrix3x3& transform);
     const Mat3& transform() const;
     void resetTransform();
 
