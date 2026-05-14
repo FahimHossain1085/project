@@ -75,6 +75,9 @@ bool App::init()
     m_renderer.setTheme(m_theme);
     m_renderer.setLabelPoints(m_labelPoints);
 
+    m_help.printStartup();
+    m_help.updateWindowTitle(m_window, m_scene, m_mouse, m_input);
+
     return true;
 }
 
@@ -90,6 +93,14 @@ void App::run()
         lastTime = now;
 
         m_input.update(m_window, m_scene, m_sceneManager, m_mouse);
+
+        if (m_input.consumeHelpRequested())
+        {
+            m_help.printHelp();
+        }
+
+        m_help.updateWindowTitle(m_window, m_scene, m_mouse, m_input);
+
         m_animation.update(deltaTime, m_sceneManager);
         m_visualizer.update(deltaTime, m_sceneManager);
         m_comparison.update(deltaTime, m_scene, m_scene.compareMode());

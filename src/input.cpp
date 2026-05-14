@@ -46,6 +46,38 @@ void InputController::handleGlobal(GLFWwindow* window)
     {
         glfwSetWindowShouldClose(window, true);
     }
+
+    if (wasPressed(window, GLFW_KEY_F1))
+    {
+        m_helpRequested = true;
+    }
+}
+
+bool InputController::consumeHelpRequested()
+{
+    if (!m_helpRequested)
+    {
+        return false;
+    }
+
+    m_helpRequested = false;
+    return true;
+}
+
+const char* InputController::editModeName() const
+{
+    switch (m_mode)
+    {
+        case EditMode::Translate:
+            return "Translate";
+        case EditMode::Rotate:
+            return "Rotate";
+        case EditMode::Scale:
+            return "Scale";
+        case EditMode::None:
+        default:
+            return "None";
+    }
 }
 
 void InputController::handleAlgorithmSwitch(GLFWwindow* window, Scene& scene)

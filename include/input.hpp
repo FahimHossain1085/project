@@ -11,6 +11,8 @@ public:
     InputController();
 
     void update(GLFWwindow* window, Scene& scene, SceneManager& sceneManager, MouseController& mouse);
+    bool consumeHelpRequested();
+    const char* editModeName() const;
 
 private:
     enum class EditMode
@@ -35,4 +37,5 @@ private:
 
     bool m_prevKeys[GLFW_KEY_LAST + 1] = {};
     EditMode m_mode = EditMode::None;
+    bool m_helpRequested = false;
 };

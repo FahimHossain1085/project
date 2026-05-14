@@ -15,6 +15,7 @@
 #include <vector>
 #include "scene.hpp"
 #include "input.hpp"
+#include "help_manager.hpp"
 
 class App
 {
@@ -42,6 +43,7 @@ private:
     LabelRenderer m_labels;
     RenderSystem m_renderer;
     Theme m_theme;
+    HelpManager m_help;
     std::vector<Vec2> m_labelPoints;
 
     static constexpr int kWindowWidth = 900;
