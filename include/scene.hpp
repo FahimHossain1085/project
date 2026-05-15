@@ -1,5 +1,6 @@
 #pragma once
 
+#include <cstddef>
 #include <vector>
 #include "math2d.hpp"
 #include "algorithms.hpp"
@@ -36,12 +37,18 @@ public:
 
     void moveLineStart(int dx, int dy);
     void moveLineEnd(int dx, int dy);
+    void setLineStartEnd(const Vec2& start, const Vec2& end);
+    const Vec2& lineStart() const;
+    const Vec2& lineEnd() const;
     void moveCircleCenter(int dx, int dy);
     void changeCircleRadius(int dr);
 
     std::vector<Vec2> buildAlgorithmPoints() const;
+    std::vector<Vec2> buildAlgorithmPointsLimited(std::size_t limit) const;
     std::vector<Vec2> buildDdaPoints() const;
+    std::vector<Vec2> buildDdaPointsLimited(std::size_t limit) const;
     std::vector<Vec2> buildBresenhamPoints() const;
+    std::vector<Vec2> buildBresenhamPointsLimited(std::size_t limit) const;
     std::vector<Vec2> buildCirclePoints() const;
     std::vector<Vec2> buildGridLines() const;
     std::vector<Vec2> buildXAxisLines() const;
@@ -52,6 +59,7 @@ public:
 private:
     Vec2 toWorld(const Vec2& gridPoint) const;
     std::vector<Vec2> buildWorldPoints(Algorithm algo) const;
+    std::vector<Vec2> buildWorldPointsLimited(Algorithm algo, std::size_t limit) const;
 
     Algorithm m_algorithm = Algorithm::DDA;
     bool m_showGrid = true;

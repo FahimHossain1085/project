@@ -78,6 +78,8 @@ bool App::init()
     m_help.printStartup();
     m_help.updateWindowTitle(m_window, m_scene, m_mouse, m_input);
 
+    m_consoleInput.start();
+
     return true;
 }
 
@@ -92,7 +94,7 @@ void App::run()
         float deltaTime = static_cast<float>(now - lastTime);
         lastTime = now;
 
-        m_input.update(m_window, m_scene, m_sceneManager, m_mouse);
+        m_input.update(m_window, m_scene, m_sceneManager, m_mouse, m_playback);
 
         if (m_input.consumeHelpRequested())
         {
@@ -103,6 +105,7 @@ void App::run()
 
         m_animation.update(deltaTime, m_sceneManager);
         m_visualizer.update(deltaTime, m_sceneManager);
+        m_algorithmVisualizer.update(deltaTime, m_scene, m_comparison, m_playback, m_consoleInput);
         m_comparison.update(deltaTime, m_scene, m_scene.compareMode());
 
         const Theme& theme = m_renderer.theme();
@@ -112,7 +115,7 @@ void App::run()
         Mat3 model = m_scene.modelMatrix();
         Mat3 mvp = Mat3::multiply(view, model);
 
-        m_renderer.render(m_grid, m_points, m_scene, m_sceneManager, m_mouse, m_comparison, view, mvp);
+        m_renderer.render(m_grid, m_points, m_scene, m_sceneManager, m_mouse, m_comparison, m_playback, view, mvp);
 
         glfwSwapBuffers(m_window);
         glfwPollEvents();
@@ -121,6 +124,7 @@ void App::run()
 
 void App::shutdown()
 {
+    m_consoleInput.stop();
     m_grid.shutdown();
     m_points.shutdown();
 

@@ -21,6 +21,7 @@ void RenderSystem::render(GridRenderer& grid,
                           const SceneManager& sceneManager,
                           const MouseController& mouse,
                           const AlgorithmComparisonSystem& comparison,
+                          const AlgorithmPlaybackController& playback,
                           const Mat3& view,
                           const Mat3& mvp)
 {
@@ -52,7 +53,14 @@ void RenderSystem::render(GridRenderer& grid,
     }
     else
     {
-        points.setPoints(scene.buildAlgorithmPoints());
+        if (playback.enabled())
+        {
+            points.setPoints(scene.buildAlgorithmPointsLimited(playback.renderCount()));
+        }
+        else
+        {
+            points.setPoints(scene.buildAlgorithmPoints());
+        }
         points.draw(mvp, m_theme.algoColor, m_theme.algoPointSize);
     }
 

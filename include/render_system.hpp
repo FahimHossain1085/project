@@ -5,6 +5,7 @@
 #include "point_renderer.hpp"
 #include "label_renderer.hpp"
 #include "comparison_system.hpp"
+#include "algorithm_playback_controller.hpp"
 #include "scene.hpp"
 #include "scene_manager.hpp"
 #include "mouse_controller.hpp"
@@ -23,6 +24,7 @@ public:
                 const SceneManager& sceneManager,
                 const MouseController& mouse,
                 const AlgorithmComparisonSystem& comparison,
+                const AlgorithmPlaybackController& playback,
                 const Mat3& view,
                 const Mat3& mvp);
 

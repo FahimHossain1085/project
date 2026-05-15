@@ -10,6 +10,9 @@
 #include "comparison_system.hpp"
 #include "label_renderer.hpp"
 #include "visualization_system.hpp"
+#include "algorithm_visualizer.hpp"
+#include "coordinate_input_manager.hpp"
+#include "algorithm_playback_controller.hpp"
 #include "render_system.hpp"
 #include "theme.hpp"
 #include <vector>
@@ -40,6 +43,9 @@ private:
     AnimationSystem m_animation;
     AlgorithmComparisonSystem m_comparison;
     VisualizationSystem m_visualizer;
+    AlgorithmVisualizer m_algorithmVisualizer;
+    CoordinateInputManager m_consoleInput;
+    AlgorithmPlaybackController m_playback;
     LabelRenderer m_labels;
     RenderSystem m_renderer;
     Theme m_theme;

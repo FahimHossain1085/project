@@ -111,6 +111,22 @@ void Scene::moveLineEnd(int dx, int dy)
     m_lineEnd.y += static_cast<float>(dy);
 }
 
+void Scene::setLineStartEnd(const Vec2& start, const Vec2& end)
+{
+    m_lineStart = start;
+    m_lineEnd = end;
+}
+
+const Vec2& Scene::lineStart() const
+{
+    return m_lineStart;
+}
+
+const Vec2& Scene::lineEnd() const
+{
+    return m_lineEnd;
+}
+
 void Scene::moveCircleCenter(int dx, int dy)
 {
     m_circleCenter.x += static_cast<float>(dx);
@@ -127,14 +143,29 @@ std::vector<Vec2> Scene::buildAlgorithmPoints() const
     return buildWorldPoints(m_algorithm);
 }
 
+std::vector<Vec2> Scene::buildAlgorithmPointsLimited(std::size_t limit) const
+{
+    return buildWorldPointsLimited(m_algorithm, limit);
+}
+
 std::vector<Vec2> Scene::buildDdaPoints() const
 {
     return buildWorldPoints(Algorithm::DDA);
 }
 
+std::vector<Vec2> Scene::buildDdaPointsLimited(std::size_t limit) const
+{
+    return buildWorldPointsLimited(Algorithm::DDA, limit);
+}
+
 std::vector<Vec2> Scene::buildBresenhamPoints() const
 {
     return buildWorldPoints(Algorithm::Bresenham);
+}
+
+std::vector<Vec2> Scene::buildBresenhamPointsLimited(std::size_t limit) const
+{
+    return buildWorldPointsLimited(Algorithm::Bresenham, limit);
 }
 
 std::vector<Vec2> Scene::buildCirclePoints() const
@@ -223,4 +254,14 @@ std::vector<Vec2> Scene::buildWorldPoints(Algorithm algo) const
     }
 
     return worldPoints;
+}
+
+std::vector<Vec2> Scene::buildWorldPointsLimited(Algorithm algo, std::size_t limit) const
+{
+    std::vector<Vec2> points = buildWorldPoints(algo);
+    if (points.size() > limit)
+    {
+        points.resize(limit);
+    }
+    return points;
 }

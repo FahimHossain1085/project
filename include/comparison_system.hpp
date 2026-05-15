@@ -19,6 +19,8 @@ public:
     bool enabled() const;
 
     void setPrintInterval(float seconds);
+    void setPointLimit(int limit);
+    void clearPointLimit();
     void update(float deltaTime, const Scene& scene, bool compareMode);
 
     const std::vector<ComparisonBatch>& batches() const;
@@ -31,4 +33,5 @@ private:
     float m_interval = 0.5f;
     float m_elapsed = 0.0f;
     std::vector<ComparisonBatch> m_batches;
+    int m_pointLimit = -1;
 };

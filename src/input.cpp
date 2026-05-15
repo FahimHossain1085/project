@@ -28,7 +28,11 @@ void InputController::setMode(EditMode mode)
     }
 }
 
-void InputController::update(GLFWwindow* window, Scene& scene, SceneManager& sceneManager, MouseController& mouse)
+void InputController::update(GLFWwindow* window,
+                             Scene& scene,
+                             SceneManager& sceneManager,
+                             MouseController& mouse,
+                             AlgorithmPlaybackController& playback)
 {
     handleGlobal(window);
     handleAlgorithmSwitch(window, scene);
@@ -38,6 +42,7 @@ void InputController::update(GLFWwindow* window, Scene& scene, SceneManager& sce
     handleCircleEditing(window, scene);
     handleShapeTransforms(window, sceneManager);
     handleSceneTransforms(window, scene);
+    handlePlayback(window, playback);
 }
 
 void InputController::handleGlobal(GLFWwindow* window)
@@ -385,5 +390,17 @@ void InputController::handleSceneTransforms(GLFWwindow* window, Scene& scene)
     if (wasPressed(window, GLFW_KEY_H))
     {
         scene.toggleReflectY();
+    }
+}
+
+void InputController::handlePlayback(GLFWwindow* window, AlgorithmPlaybackController& playback)
+{
+    if (wasPressed(window, GLFW_KEY_SPACE))
+    {
+        playback.step();
+    }
+    if (wasPressed(window, GLFW_KEY_ENTER) || wasPressed(window, GLFW_KEY_KP_ENTER))
+    {
+        playback.toggleAutoPlay();
     }
 }

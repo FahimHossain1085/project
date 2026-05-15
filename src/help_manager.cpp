@@ -35,6 +35,12 @@ void HelpManager::printHelp() const
     std::cout << "  Left click: create or select | Drag: move selected shape\n";
     std::cout << "  Polygon: left click adds vertices, right click finishes\n";
     std::cout << "\n";
+    std::cout << "Algorithm Playback\n";
+    std::cout << "  SPACE: next point | ENTER: toggle auto-play\n";
+    std::cout << "\n";
+    std::cout << "Console Input\n";
+    std::cout << "  Use console prompts to enter x1, y1, x2, y2 and choose algorithm\n";
+    std::cout << "\n";
 }
 
 void HelpManager::updateWindowTitle(GLFWwindow* window,

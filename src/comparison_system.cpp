@@ -1,5 +1,6 @@
 #include "comparison_system.hpp"
 
+#include <cstddef>
 #include <iostream>
 
 void AlgorithmComparisonSystem::setEnabled(bool enabled)
@@ -15,6 +16,16 @@ bool AlgorithmComparisonSystem::enabled() const
 void AlgorithmComparisonSystem::setPrintInterval(float seconds)
 {
     m_interval = seconds > 0.0f ? seconds : 0.1f;
+}
+
+void AlgorithmComparisonSystem::setPointLimit(int limit)
+{
+    m_pointLimit = limit >= 0 ? limit : -1;
+}
+
+void AlgorithmComparisonSystem::clearPointLimit()
+{
+    m_pointLimit = -1;
 }
 
 void AlgorithmComparisonSystem::update(float deltaTime, const Scene& scene, bool compareMode)
@@ -46,15 +57,28 @@ void AlgorithmComparisonSystem::rebuildBatches(const Scene& scene)
 
     ComparisonBatch dda;
     dda.points = scene.buildDdaPoints();
-    dda.color = Vec4{0.2f, 0.8f, 1.0f, 1.0f};
+    dda.color = Vec4{0.95f, 0.2f, 0.2f, 1.0f};
     dda.pointSize = 6.0f;
     dda.label = "DDA";
 
     ComparisonBatch bres;
     bres.points = scene.buildBresenhamPoints();
-    bres.color = Vec4{1.0f, 0.4f, 0.4f, 1.0f};
+    bres.color = Vec4{0.2f, 0.85f, 0.35f, 1.0f};
     bres.pointSize = 6.0f;
     bres.label = "Bresenham";
+
+    if (m_pointLimit >= 0)
+    {
+        std::size_t limit = static_cast<std::size_t>(m_pointLimit);
+        if (dda.points.size() > limit)
+        {
+            dda.points.resize(limit);
+        }
+        if (bres.points.size() > limit)
+        {
+            bres.points.resize(limit);
+        }
+    }
 
     m_batches.push_back(std::move(dda));
     m_batches.push_back(std::move(bres));
