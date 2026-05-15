@@ -16,6 +16,11 @@ struct Theme
     Vec4 transformedColor{1.0f, 0.75f, 0.35f, 1.0f};
     Vec4 selectedGlow{0.95f, 0.95f, 1.0f, 1.0f};
     Vec4 previewColor{0.9f, 0.9f, 0.9f, 1.0f};
+    Vec4 circleOutlineColor{1.0f, 0.85f, 0.2f, 1.0f};
+    Vec4 circleBaseColor{0.2f, 0.8f, 1.0f, 1.0f};
+    Vec4 circleSymmetryColor{1.0f, 0.55f, 0.2f, 1.0f};
+    Vec4 circleActiveBaseColor{0.25f, 1.0f, 0.4f, 1.0f};
+    Vec4 circleActiveSymmetryColor{1.0f, 0.9f, 0.35f, 1.0f};
 
     float minorGridWidth = 1.0f;
     float majorGridWidth = 1.0f;
@@ -28,4 +33,7 @@ struct Theme
     float ghostPointSize = 5.0f;
     float transformedPointSize = 6.0f;
     float previewPointSize = 4.0f;
+    float circleOutlinePointSize = 3.0f;
+    float circleGeneratedPointSize = 10.0f;
+    float circleActivePointSize = 14.0f;
 };

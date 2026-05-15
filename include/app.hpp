@@ -13,6 +13,7 @@
 #include "algorithm_visualizer.hpp"
 #include "coordinate_input_manager.hpp"
 #include "algorithm_playback_controller.hpp"
+#include "circle_visualization_system.hpp"
 #include "render_system.hpp"
 #include "theme.hpp"
 #include <vector>
@@ -46,6 +47,7 @@ private:
     AlgorithmVisualizer m_algorithmVisualizer;
     CoordinateInputManager m_consoleInput;
     AlgorithmPlaybackController m_playback;
+    CircleVisualizationSystem m_circleViz;
     LabelRenderer m_labels;
     RenderSystem m_renderer;
     Theme m_theme;

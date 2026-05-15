@@ -33,7 +33,10 @@ private:
 
     void handleGlobal(GLFWwindow* window);
     void handleAlgorithmSwitch(GLFWwindow* window, Scene& scene);
-    void handleViewToggles(GLFWwindow* window, Scene& scene, MouseController& mouse);
+    void handleViewToggles(GLFWwindow* window,
+                           Scene& scene,
+                           MouseController& mouse,
+                           AlgorithmPlaybackController& playback);
     void handleToolSwitch(GLFWwindow* window, MouseController& mouse);
     void handleLineEditing(GLFWwindow* window, Scene& scene);
     void handleCircleEditing(GLFWwindow* window, Scene& scene);

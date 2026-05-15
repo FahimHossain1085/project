@@ -6,6 +6,7 @@
 #include "label_renderer.hpp"
 #include "comparison_system.hpp"
 #include "algorithm_playback_controller.hpp"
+#include "circle_visualization_system.hpp"
 #include "scene.hpp"
 #include "scene_manager.hpp"
 #include "mouse_controller.hpp"
@@ -25,6 +26,7 @@ public:
                 const MouseController& mouse,
                 const AlgorithmComparisonSystem& comparison,
                 const AlgorithmPlaybackController& playback,
+                const CircleVisualizationSystem& circleViz,
                 const Mat3& view,
                 const Mat3& mvp);
 

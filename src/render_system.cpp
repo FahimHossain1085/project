@@ -22,6 +22,7 @@ void RenderSystem::render(GridRenderer& grid,
                           const MouseController& mouse,
                           const AlgorithmComparisonSystem& comparison,
                           const AlgorithmPlaybackController& playback,
+                          const CircleVisualizationSystem& circleViz,
                           const Mat3& view,
                           const Mat3& mvp)
 {
@@ -43,7 +44,7 @@ void RenderSystem::render(GridRenderer& grid,
         points.draw(view, m_theme.labelColor, m_theme.labelPointSize);
     }
 
-    if (scene.compareMode())
+    if (scene.compareMode() && scene.algorithm() != Scene::Algorithm::Circle)
     {
         for (const ComparisonBatch& batch : comparison.batches())
         {
@@ -53,15 +54,39 @@ void RenderSystem::render(GridRenderer& grid,
     }
     else
     {
-        if (playback.enabled())
+        if (scene.algorithm() == Scene::Algorithm::Circle && circleViz.enabled() && circleViz.hasSession())
         {
-            points.setPoints(scene.buildAlgorithmPointsLimited(playback.renderCount()));
+            CircleRenderData data = circleViz.buildRenderData(scene, playback);
+            if (data.valid)
+            {
+                points.setPoints(data.outline);
+                points.draw(mvp, m_theme.circleOutlineColor, m_theme.circleOutlinePointSize);
+
+                points.setPoints(data.symmetryPoints);
+                points.draw(mvp, m_theme.circleSymmetryColor, m_theme.circleGeneratedPointSize);
+
+                points.setPoints(data.basePoints);
+                points.draw(mvp, m_theme.circleBaseColor, m_theme.circleGeneratedPointSize);
+
+                points.setPoints(data.activeSymmetry);
+                points.draw(mvp, m_theme.circleActiveSymmetryColor, m_theme.circleActivePointSize);
+
+                points.setPoints(data.activeBase);
+                points.draw(mvp, m_theme.circleActiveBaseColor, m_theme.circleActivePointSize);
+            }
         }
         else
         {
-            points.setPoints(scene.buildAlgorithmPoints());
+            if (playback.enabled())
+            {
+                points.setPoints(scene.buildAlgorithmPointsLimited(playback.renderCount()));
+            }
+            else
+            {
+                points.setPoints(scene.buildAlgorithmPoints());
+            }
+            points.draw(mvp, m_theme.algoColor, m_theme.algoPointSize);
         }
-        points.draw(mvp, m_theme.algoColor, m_theme.algoPointSize);
     }
 
     for (const ShapeRenderBatch& batch : sceneManager.buildRenderBatches())

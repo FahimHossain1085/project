@@ -83,7 +83,7 @@ void AlgorithmVisualizer::processRequest(const LineInputRequest& request,
 
     printSessionInfo(request, ddaPoints, bresPoints);
 
-    std::cout << "[Playback] SPACE = next point | ENTER = toggle auto-play" << std::endl;
+    std::cout << "[Playback] SPACE = next point | ENTER = toggle auto-play | R = reset" << std::endl;
 }
 
 void AlgorithmVisualizer::printSessionInfo(const LineInputRequest& request,

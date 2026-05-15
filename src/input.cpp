@@ -36,7 +36,7 @@ void InputController::update(GLFWwindow* window,
 {
     handleGlobal(window);
     handleAlgorithmSwitch(window, scene);
-    handleViewToggles(window, scene, mouse);
+    handleViewToggles(window, scene, mouse, playback);
     handleToolSwitch(window, mouse);
     handleLineEditing(window, scene);
     handleCircleEditing(window, scene);
@@ -98,10 +98,17 @@ void InputController::handleAlgorithmSwitch(GLFWwindow* window, Scene& scene)
     if (wasPressed(window, GLFW_KEY_3))
     {
         scene.setAlgorithm(Scene::Algorithm::Circle);
+        if (scene.compareMode())
+        {
+            scene.toggleCompareMode();
+        }
     }
 }
 
-void InputController::handleViewToggles(GLFWwindow* window, Scene& scene, MouseController& mouse)
+void InputController::handleViewToggles(GLFWwindow* window,
+                                        Scene& scene,
+                                        MouseController& mouse,
+                                        AlgorithmPlaybackController& playback)
 {
     if (wasPressed(window, GLFW_KEY_G))
     {
@@ -111,9 +118,19 @@ void InputController::handleViewToggles(GLFWwindow* window, Scene& scene, MouseC
     {
         scene.toggleAxes();
     }
+    const bool shiftHeld = (glfwGetKey(window, GLFW_KEY_LEFT_SHIFT) == GLFW_PRESS) ||
+                           (glfwGetKey(window, GLFW_KEY_RIGHT_SHIFT) == GLFW_PRESS);
     if (wasPressed(window, GLFW_KEY_R))
     {
-        scene.reset();
+        if (shiftHeld)
+        {
+            scene.reset();
+        }
+        else
+        {
+            playback.reset(playback.totalPoints());
+            playback.setEnabled(true);
+        }
     }
     if (wasPressed(window, GLFW_KEY_C))
     {

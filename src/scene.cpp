@@ -138,6 +138,16 @@ void Scene::changeCircleRadius(int dr)
     m_circleRadius = std::max(1, m_circleRadius + dr);
 }
 
+const Vec2& Scene::circleCenter() const
+{
+    return m_circleCenter;
+}
+
+int Scene::circleRadius() const
+{
+    return m_circleRadius;
+}
+
 std::vector<Vec2> Scene::buildAlgorithmPoints() const
 {
     return buildWorldPoints(m_algorithm);
@@ -227,6 +237,22 @@ Vec2 Scene::toWorld(const Vec2& gridPoint) const
 {
     float scale = 1.0f / static_cast<float>(kGridHalfSize);
     return Vec2{gridPoint.x * scale, gridPoint.y * scale};
+}
+
+Vec2 Scene::gridToWorldPoint(const Vec2& gridPoint) const
+{
+    return toWorld(gridPoint);
+}
+
+std::vector<Vec2> Scene::gridToWorldPoints(const std::vector<Vec2>& gridPoints) const
+{
+    std::vector<Vec2> worldPoints;
+    worldPoints.reserve(gridPoints.size());
+    for (const Vec2& p : gridPoints)
+    {
+        worldPoints.push_back(toWorld(p));
+    }
+    return worldPoints;
 }
 
 std::vector<Vec2> Scene::buildWorldPoints(Algorithm algo) const

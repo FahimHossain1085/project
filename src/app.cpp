@@ -106,6 +106,7 @@ void App::run()
         m_animation.update(deltaTime, m_sceneManager);
         m_visualizer.update(deltaTime, m_sceneManager);
         m_algorithmVisualizer.update(deltaTime, m_scene, m_comparison, m_playback, m_consoleInput);
+        m_circleViz.update(deltaTime, m_scene, m_playback);
         m_comparison.update(deltaTime, m_scene, m_scene.compareMode());
 
         const Theme& theme = m_renderer.theme();
@@ -115,7 +116,7 @@ void App::run()
         Mat3 model = m_scene.modelMatrix();
         Mat3 mvp = Mat3::multiply(view, model);
 
-        m_renderer.render(m_grid, m_points, m_scene, m_sceneManager, m_mouse, m_comparison, m_playback, view, mvp);
+        m_renderer.render(m_grid, m_points, m_scene, m_sceneManager, m_mouse, m_comparison, m_playback, m_circleViz, view, mvp);
 
         glfwSwapBuffers(m_window);
         glfwPollEvents();

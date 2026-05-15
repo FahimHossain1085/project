@@ -16,7 +16,7 @@ void HelpManager::printHelp() const
     std::cout << "  1: DDA line | 2: Bresenham line | 3: Midpoint circle\n";
     std::cout << "\n";
     std::cout << "View & Modes\n";
-    std::cout << "  G: Toggle grid | V: Toggle axes | C: Toggle compare | R: Reset\n";
+    std::cout << "  G: Toggle grid | V: Toggle axes | C: Toggle compare | Shift+R: Reset scene\n";
     std::cout << "  T: Translate mode | P: Rotate mode | B: Scale mode | 0: Select tool\n";
     std::cout << "\n";
     std::cout << "Mouse Tools\n";
@@ -36,7 +36,7 @@ void HelpManager::printHelp() const
     std::cout << "  Polygon: left click adds vertices, right click finishes\n";
     std::cout << "\n";
     std::cout << "Algorithm Playback\n";
-    std::cout << "  SPACE: next point | ENTER: toggle auto-play\n";
+    std::cout << "  SPACE: next point | ENTER: toggle auto-play | R: reset playback\n";
     std::cout << "\n";
     std::cout << "Console Input\n";
     std::cout << "  Use console prompts to enter x1, y1, x2, y2 and choose algorithm\n";
