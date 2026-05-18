@@ -57,13 +57,13 @@ void AlgorithmComparisonSystem::rebuildBatches(const Scene& scene)
 
     ComparisonBatch dda;
     dda.points = scene.buildDdaPoints();
-    dda.color = Vec4{0.95f, 0.2f, 0.2f, 1.0f};
+    dda.color = Vec4{1.0f, 0.0f, 0.0f, 1.0f};
     dda.pointSize = 6.0f;
     dda.label = "DDA";
 
     ComparisonBatch bres;
     bres.points = scene.buildBresenhamPoints();
-    bres.color = Vec4{0.2f, 0.85f, 0.35f, 1.0f};
+    bres.color = Vec4{0.0f, 1.0f, 0.0f, 1.0f};
     bres.pointSize = 6.0f;
     bres.label = "Bresenham";
 
